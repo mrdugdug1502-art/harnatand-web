@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harnatand — Tharuhat &amp; VTR Gateway (845105)</title>
+  <style>
+    :root {
+      --forest: #14532d;
+      --marigold: #d97706;
+      --terracotta: #9a3412;
+      --cream: #fffbeb;
+      --ink: #1f2937;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--forest); color: #fff;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 14px 20px; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    nav a { color: #fef3c7; text-decoration: none; font-size: 0.92rem; }
+    .btn {
+      background: var(--marigold); color: #fff; border: none;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--forest), var(--terracotta));
+      color: #fff; padding: 56px 20px; text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .hero p { max-width: 720px; margin: 0 auto 22px; color: #fef3c7; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 36px 20px; }
+    h2 { color: var(--forest); margin-bottom: 14px; font-size: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      border-left: 5px solid var(--marigold); box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--forest);
+      background: #fff; color: var(--forest); cursor: pointer; font-size: 0.88rem;
+    }
+    .chip.active { background: var(--forest); color: #fff; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; padding: 2px 8px;
+      border-radius: 6px; background: #fef3c7; color: var(--terracotta); margin-top: 8px;
+    }
+    .quiz-box { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    footer { background: var(--forest); color: #fef3c7; text-align: center; padding: 24px 16px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">HARNATAND.IN • PIN 845105</div>
+    <nav>
+      <a href="#vtr" data-i18n="nav_vtr">VTR &amp; क्षेत्र</a>
+      <a href="#culture" data-i18n="nav_culture">थारू संस्कृति</a>
+      <a href="#directory" data-i18n="nav_dir">डायरेक्टरी</a>
+      <a href="#crops" data-i18n="nav_crops">कृषि</a>
+      <a href="#quiz" data-i18n="nav_quiz">क्विज़</a>
+      <button class="btn" id="langBtn" type="button">English</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="hero_title">हरनाटाँड़ — थारूहाट की पहचान और VTR का द्वार</h1>
+    <p data-i18n="hero_sub">बगहा-2, पश्चिम चंपारण (845105) का समुदाय और पर्यटन पोर्टल — वाल्मीकि टाइगर रिजर्व, थारू कला, स्थानीय सेवाएँ और तराई की समृद्धि।</p>
+    <a class="btn" href="#directory" data-i18n="hero_cta">स्थानीय डायरेक्टरी देखें</a>
+  </section>
+
+  <main class="container">
+    <section id="vtr">
+      <h2 data-i18n="vtr_title">वाल्मीकि टाइगर रिजर्व (VTR) और आसपास</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="vtr_c1_t">VTR सफारी व जंगल</h3>
+          <p data-i18n="vtr_c1_d">घने साल के जंगल, वन्यजीव और ईको-टूरिज़्म के लिए प्रसिद्ध तराई बेल्ट।</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="vtr_c2_t">गंडक व सोमेश्वर क्षेत्र</h3>
+          <p data-i18n="vtr_c2_d">बगहा, रामनगर और वाल्मीकिनगर के बीच जुड़ाव; मानसून में सुरक्षा सलाह के साथ यात्रा करें।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="culture" style="margin-top:34px;">
+      <h2 data-i18n="cul_title">थारू जनजाति, संस्कृति व हस्तशिल्प</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="cul_c1_t">रहन-सहन व परंपरा</h3>
+          <p data-i18n="cul_c1_d">पारंपरिक मिट्टी-बाँस के घर, विवाह रीतियाँ और सामूहिक उत्सव थारूहाट की आत्मा हैं।</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cul_c2_t">हस्तनिर्मित आभूषण व कला</h3>
+          <p data-i18n="cul_c2_d">स्थानीय कारीगरों के गहने और शिल्प — बिना फ़र्जी दामों के सीधी समुदाय पूछताछ।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" style="margin-top:34px;">
+      <h2 data-i18n="dir_title">हरनाटाँड़ सेवा डायरेक्टरी (सत्यापन प्रक्रिया में)</h2>
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="health">Hospitals</button>
+        <button class="chip" data-filter="edu">Schools &amp; Coaching</button>
+        <button class="chip" data-filter="net">Connectivity</button>
+      </div>
+      <div class="grid" id="dirGrid"></div>
+    </section>
+
+    <section id="crops" style="margin-top:34px;">
+      <h2 data-i18n="crop_title">कृषि व तराई गौरव</h2>
+      <div class="grid">
+        <div class="card"><h3>मर्चा चावल (GI Tag)</h3><p>सुगंधित धान, गन्ना, गेहूँ, सरसों, आम और मौसमी सब्ज़ियाँ।</p></div>
+        <div class="card"><h3>वन व स्थानीय उत्पाद</h3><p>समुदाय आधारित पर्यटन और स्थानीय उद्यमों के लिए संभावित पहचान।</p></div>
+      </div>
+    </section>
+
+    <section id="quiz" style="margin-top:34px;">
+      <h2 data-i18n="quiz_title">60-सेकंड क्विज़: हरनाटाँड़ को जानें</h2>
+      <div class="quiz-box">
+        <p id="qText"><strong>प्रश्न:</strong> हरनाटाँड़ किस जिले और पिनकोड में आता है?</p>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="checkQuiz(true)">पश्चिम चंपारण • 845105</button>
+          <button class="chip" onclick="checkQuiz(false)">गया • 823001</button>
+        </div>
+        <p id="qResult" style="margin-top:10px; font-weight:600;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>harnatand.in (harnatand.com redirect) • Verify hospital &amp; school details locally before visiting.</p>
+  </footer>
+
+  <script>
+    const listings = [
+      { cat: "health", title: "Local Health Center / Clinic", desc: "Ground verification pending — add verified address & OPD hours." },
+      { cat: "edu", title: "P.S. Jeetpur & Local Schools", desc: "Community education reference — coaching & school updates pending verification." },
+      { cat: "net", title: "Fiber & AirFiber Availability", desc: "Check local coverage for Jio AirFiber, Airtel, or BSNL Bharat Fiber." }
+    ];
+    const dirGrid = document.getElementById("dirGrid");
+    function renderDir(filter) {
+      dirGrid.innerHTML = listings
+        .filter(item => filter === "all" || item.cat === filter)
+        .map(item => `<div class="card"><h3>${item.title}</h3><p>${item.desc}</p><span class="badge">Verification Pending</span></div>`)
+        .join("");
+    }
+    renderDir("all");
+    document.querySelectorAll(".chip[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDir(btn.dataset.filter);
+      });
+    });
+
+    const i18n = {
+      en: {
+        nav_vtr: "VTR & Area", nav_culture: "Tharu Culture", nav_dir: "Directory", nav_crops: "Agriculture", nav_quiz: "Quiz",
+        hero_title: "Harnatand — Heart of Tharuhat & Gateway to VTR",
+        hero_sub: "Community & tourism portal for Bagaha-2, West Champaran (845105) — Valmiki Tiger Reserve, Tharu heritage, local services, and Terai pride.",
+        hero_cta: "Explore Directory", vtr_title: "Valmiki Tiger Reserve (VTR) & Surroundings",
+        vtr_c1_t: "VTR Safari & Forest", vtr_c1_d: "Sal forests, wildlife, and eco-tourism across the Terai belt.",
+        vtr_c2_t: "Gandak & Someshwar Belt", vtr_c2_d: "Links around Bagaha, Ramnagar, and Valmikinagar; check monsoon safety advisories.",
+        cul_title: "Tharu Tribe, Culture & Handicrafts",
+        cul_c1_t: "Lifestyle & Traditions", cul_c1_d: "Traditional homes, wedding customs, and community festivals.",
+        cul_c2_t: "Handmade Jewelry & Craft", cul_c2_d: "Local artisan pieces with community inquiry — no fake pricing.",
+        dir_title: "Harnatand Services Directory (Verification in Progress)",
+        crop_title: "Agriculture & Terai Pride", quiz_title: "60-Second Quiz: Know Harnatand"
+      },
+      hi: {
+        nav_vtr: "VTR व क्षेत्र", nav_culture: "थारू संस्कृति", nav_dir: "डायरेक्टरी", nav_crops: "कृषि", nav_quiz: "क्विज़",
+        hero_title: "हरनाटाँड़ — थारूहाट की पहचान और VTR का द्वार",
+        hero_sub: "बगहा-2, पश्चिम चंपारण (845105) का समुदाय और पर्यटन पोर्टल — वाल्मीकि टाइगर रिजर्व, थारू कला, स्थानीय सेवाएँ और तराई की समृद्धि।",
+        hero_cta: "स्थानीय डायरेक्टरी देखें", vtr_title: "वाल्मीकि टाइगर रिजर्व (VTR) और आसपास",
+        vtr_c1_t: "VTR सफारी व जंगल", vtr_c1_d: "घने साल के जंगल, वन्यजीव और ईको-टूरिज़्म के लिए प्रसिद्ध तराई बेल्ट।",
+        vtr_c2_t: "गंडक व सोमेश्वर क्षेत्र", vtr_c2_d: "बगहा, रामनगर और वाल्मीकिनगर के बीच जुड़ाव; मानसून में सुरक्षा सलाह के साथ यात्रा करें।",
+        cul_title: "थारू जनजाति, संस्कृति व हस्तशिल्प",
+        cul_c1_t: "रहन-सहन व परंपरा", cul_c1_d: "पारंपरिक मिट्टी-बाँस के घर, विवाह रीतियाँ और सामूहिक उत्सव थारूहाट की आत्मा हैं।",
+        cul_c2_t: "हस्तनिर्मित आभूषण व कला", cul_c2_d: "स्थानीय कारीगरों के गहने और शिल्प — बिना फ़र्जी दामों के सीधी समुदाय पूछताछ।",
+        dir_title: "हरनाटाँड़ सेवा डायरेक्टरी (सत्यापन प्रक्रिया में)",
+        crop_title: "कृषि व तराई गौरव", quiz_title: "60-सेकंड क्विज़: हरनाटाँड़ को जानें"
+      }
+    };
+    let currentLang = "hi";
+    const langBtn = document.getElementById("langBtn");
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "hi" ? "en" : "hi";
+      langBtn.textContent = currentLang === "hi" ? "English" : "हिंदी";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+    });
+
+    function checkQuiz(correct) {
+      document.getElementById("qResult").textContent = correct
+        ? "सही जवाब! हरनाटाँड़ पश्चिम चंपारण (845105) में है।"
+        : "दोबारा कोशिश करें — सही उत्तर पश्चिम चंपारण (845105) है।";
+    }
+  </script>
+</body>
+</html>
