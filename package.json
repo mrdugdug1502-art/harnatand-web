@@ -1,0 +1,18 @@
+{
+  "name": "harnatand-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harnatand.com — हरनाटांड़ ऑनलाइन (Eleventy + Sveltia CMS)",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "image-size": "^2.4.0"
+  }
+}

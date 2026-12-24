@@ -1,0 +1,199 @@
+# Sveltia CMS — हरनाटांड़ ऑनलाइन
+# Login: GitHub personal access token (fine-grained, repo "harnatand-web", Contents: Read and write).
+# One-click GitHub login later: deploy sveltia-cms-auth on Cloudflare Workers and uncomment base_url.
+backend:
+  name: github
+  repo: mrdugdug1502-art/harnatand-web
+  branch: main
+  # base_url: https://sveltia-cms-auth.<your-subdomain>.workers.dev
+  commit_messages:
+    create: "नई {{collection}}: {{slug}}"
+    update: "अपडेट {{collection}}: {{slug}}"
+    delete: "हटाया {{collection}}: {{slug}}"
+    uploadMedia: "फोटो अपलोड: {{path}}"
+    deleteMedia: "फोटो हटाई: {{path}}"
+
+site_url: https://harnatand.com
+display_url: https://harnatand.com
+logo_url: /assets/img/logo-badge-240.jpg
+
+media_folder: uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ---------------- खबरें ----------------
+  - name: khabar
+    label: "खबरें"
+    label_singular: "खबर"
+    description: "हरनाटांड़ की खबरें। 'स्लग' अंग्रेज़ी अक्षरों में लिखें, जैसे harnatand-mela-2027 — यही खबर का लिंक बनेगा।"
+    folder: content/khabar
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date | date('DD-MM-YYYY')}}{{draft | ternary(' (ड्राफ्ट)', '')}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: "ड्राफ्ट", field: draft, pattern: true }
+      - { label: "फीचर्ड", field: featured, pattern: true }
+    view_groups:
+      - { label: "श्रेणी", field: category }
+    preview_path: "khabar/{{slug}}/"
+    fields:
+      - { name: title, label: "शीर्षक (Headline)", widget: string }
+      - name: slug
+        label: "स्लग / लिंक (English, जैसे harnatand-mela-2027)"
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "सिर्फ छोटे अंग्रेज़ी अक्षर, नंबर और - (डैश)"]
+      - { name: date, label: "तारीख और समय", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD-MM-YYYY", time_format: "HH:mm" }
+      - name: category
+        label: "श्रेणी"
+        widget: select
+        options: ["प्रशासन", "बाज़ार", "शिक्षा", "स्वास्थ्य", "थारू संस्कृति", "VTR/पर्यटन", "कार्यक्रम", "अन्य"]
+        default: "अन्य"
+      - { name: image, label: "मुख्य फोटो", widget: image, required: false }
+      - { name: image_alt, label: "फोटो का विवरण (alt text)", widget: string, required: false }
+      - { name: image_caption, label: "फोटो कैप्शन", widget: string, required: false }
+      - { name: description, label: "छोटा विवरण (Google/meta, 150 अक्षर तक)", widget: text }
+      - { name: summary, label: "होमपेज कार्ड पर छोटा टेक्स्ट (खाली छोड़ें तो ऊपर वाला विवरण दिखेगा)", widget: text, required: false }
+      - { name: keywords, label: "कीवर्ड (कॉमा से अलग)", widget: string, required: false }
+      - { name: seo_title, label: "SEO शीर्षक (वैकल्पिक, ब्राउज़र टैब/Google में)", widget: string, required: false }
+      - { name: short_title, label: "छोटा शीर्षक (ब्रेडक्रंब के लिए, वैकल्पिक)", widget: string, required: false }
+      - { name: date_label, label: "कार्ड पर तारीख का टेक्स्ट (वैकल्पिक, जैसे '8–9 जनवरी 2027')", widget: string, required: false }
+      - name: badge
+        label: "बैज (वैकल्पिक)"
+        widget: select
+        options: ["", "नई", "जल्द", "ज़रूरी"]
+        required: false
+      - { name: source_name, label: "स्रोत का नाम (वैकल्पिक, जैसे दैनिक भास्कर)", widget: string, required: false }
+      - { name: source_url, label: "स्रोत लिंक (वैकल्पिक)", widget: string, required: false }
+      - { name: featured, label: "फीचर्ड खबर?", widget: boolean, default: false }
+      - name: faq
+        label: "सवाल-जवाब (FAQ, वैकल्पिक)"
+        label_singular: "सवाल"
+        widget: list
+        required: false
+        fields:
+          - { name: q, label: "सवाल", widget: string }
+          - { name: a, label: "जवाब", widget: text }
+      - { name: draft, label: "ड्राफ्ट (वेबसाइट पर नहीं दिखेगी)", widget: boolean, default: false }
+      - { name: body, label: "पूरी खबर", widget: markdown }
+
+  # ---------------- दुकानें ----------------
+  - name: dukaan
+    label: "दुकानें"
+    label_singular: "दुकान"
+    description: "हरनाटांड़ की दुकानें। 'स्लग' अंग्रेज़ी में लिखें, जैसे janta-medical-hall।"
+    folder: content/dukaan
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{name}} — {{category}}{{draft | ternary(' (ड्राफ्ट)', '')}}"
+    sortable_fields: [name, category]
+    view_groups:
+      - { label: "कैटेगरी", field: category }
+    preview_path: "dukaan/{{slug}}/"
+    fields:
+      - { name: name, label: "दुकान का नाम", widget: string }
+      - name: slug
+        label: "स्लग / लिंक (English, जैसे janta-medical-hall)"
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "सिर्फ छोटे अंग्रेज़ी अक्षर, नंबर और - (डैश)"]
+      - name: category
+        label: "कैटेगरी"
+        widget: select
+        options: ["मेडिकल", "किराना", "मोबाइल", "कपड़ा", "कोचिंग", "होटल/ढाबा", "हार्डवेयर", "सैलून", "क्लिनिक", "अन्य"]
+      - { name: owner, label: "मालिक का नाम", widget: string, required: false }
+      - { name: phone, label: "फोन नंबर (10 अंक)", widget: string, required: false }
+      - { name: whatsapp, label: "WhatsApp नंबर (10 अंक)", widget: string, required: false }
+      - { name: timing, label: "खुलने का समय", widget: string, required: false }
+      - { name: address, label: "पता / लैंडमार्क", widget: string, required: false }
+      - { name: photo, label: "दुकान की फोटो", widget: image, required: false }
+      - { name: description, label: "क्या मिलता है / विवरण", widget: text, required: false }
+      - { name: verified, label: "वेरिफाइड?", widget: boolean, default: false }
+      - { name: featured, label: "फीचर्ड (सबसे ऊपर)?", widget: boolean, default: false }
+      - { name: draft, label: "ड्राफ्ट (वेबसाइट पर नहीं दिखेगी)", widget: boolean, default: false }
+      - { name: body, label: "ज़्यादा जानकारी (वैकल्पिक)", widget: markdown, required: false }
+
+  # ---------------- होमपेज सेटिंग्स ----------------
+  - name: settings
+    label: "होमपेज सेटिंग्स"
+    files:
+      - name: site
+        label: "होमपेज व संपर्क"
+        file: _data/site.json
+        format: json
+        fields:
+          - { name: url, label: "वेबसाइट URL (मत बदलें)", widget: string }
+          - { name: name, label: "साइट का नाम (English)", widget: string }
+          - { name: name_hi, label: "साइट का नाम (हिंदी)", widget: string }
+          - name: seo
+            label: "होमपेज SEO"
+            widget: object
+            fields:
+              - { name: title, label: "होमपेज टाइटल", widget: string }
+              - { name: description, label: "होमपेज विवरण", widget: text }
+              - { name: og_image, label: "शेयर फोटो", widget: image }
+          - name: announcement
+            label: "घोषणा पट्टी (होमपेज के ऊपर)"
+            widget: object
+            fields:
+              - { name: show, label: "दिखाएँ?", widget: boolean, default: false }
+              - { name: text, label: "घोषणा का टेक्स्ट", widget: string, required: false }
+              - { name: link, label: "लिंक (वैकल्पिक)", widget: string, required: false }
+          - name: hero
+            label: "हीरो (सबसे ऊपर का बड़ा हिस्सा)"
+            widget: object
+            fields:
+              - { name: title_before, label: "शीर्षक — पहला हिस्सा", widget: string }
+              - { name: title_highlight, label: "शीर्षक — पीला हिस्सा", widget: string }
+              - { name: title_after, label: "शीर्षक — आखिरी हिस्सा", widget: string }
+              - { name: subtitle, label: "उप-शीर्षक", widget: string }
+              - { name: tagline, label: "टैगलाइन", widget: string }
+              - { name: image, label: "हीरो फोटो", widget: image }
+              - { name: image_alt, label: "हीरो फोटो विवरण", widget: string }
+              - { name: title_before_en, label: "Title part 1 (English)", widget: string, required: false }
+              - { name: title_highlight_en, label: "Title highlight (English)", widget: string, required: false }
+              - { name: title_after_en, label: "Title part 3 (English)", widget: string, required: false }
+              - { name: subtitle_en, label: "Subtitle (English)", widget: string, required: false }
+              - { name: tagline_en, label: "Tagline (English)", widget: string, required: false }
+          - name: contact
+            label: "संपर्क"
+            widget: object
+            fields:
+              - { name: name, label: "नाम", widget: string }
+              - { name: whatsapp, label: "WhatsApp नंबर (91 के साथ, जैसे 918405015293)", widget: string }
+              - { name: whatsapp_display, label: "WhatsApp नंबर (दिखाने के लिए)", widget: string }
+              - { name: whatsapp_handle, label: "WhatsApp हैंडल", widget: string, required: false }
+              - { name: phone, label: "कॉल नंबर (+91 के साथ)", widget: string }
+              - { name: email, label: "ईमेल", widget: string }
+              - { name: address, label: "पता (हिंदी)", widget: string }
+              - { name: address_en, label: "Address (English)", widget: string, required: false }
+          - name: stats
+            label: "आँकड़े (पीली पट्टी)"
+            label_singular: "आँकड़ा"
+            widget: list
+            fields:
+              - { name: value, label: "संख्या", widget: string }
+              - { name: label, label: "लेबल", widget: string }
+              - { name: value_en, label: "Number (English)", widget: string, required: false }
+              - { name: label_en, label: "Label (English)", widget: string, required: false }
+          - name: emergency
+            label: "ज़रूरी नंबर"
+            label_singular: "नंबर"
+            widget: list
+            fields:
+              - { name: number, label: "नंबर (दिखाने के लिए)", widget: string }
+              - { name: tel, label: "कॉल नंबर (जैसे 112 या +919031827018)", widget: string }
+              - { name: label, label: "नाम", widget: string }
+              - { name: label_en, label: "Name (English)", widget: string, required: false }

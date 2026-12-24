@@ -1,0 +1,13 @@
+{%- set dc = item.data -%}
+<article class="x-card{% if dc.featured %} x-card--featured{% endif %}" data-search>
+  {% if dc.featured %}<span class="x-corner">⭐ Featured</span>{% elif dc.verified %}<span class="x-corner">✓ वेरिफाइड</span>{% endif %}
+  <h3><a href="{{ item.url }}">{{ dc.name }}</a></h3>
+  {% if dc.category %}<span class="x-tag">{{ dc.category }}</span>{% endif %}
+  {% if dc.address %}<p class="x-meta">📍 {{ dc.address }}</p>{% endif %}
+  {% if dc.timing %}<p class="x-meta">🕘 {{ dc.timing }}</p>{% endif %}
+  {% if dc.description %}<p class="x-meta">{{ dc.description }}</p>{% endif %}
+  <div class="x-acts">
+    {% if dc.phone %}<a class="x-b x-b--green" href="tel:{{ dc.phone | telIN }}">📞 Call</a>{% endif %}
+    {% if dc.whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ dc.whatsapp | waIN }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
+  </div>
+</article>

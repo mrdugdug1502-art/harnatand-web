@@ -1,0 +1,24 @@
+{
+  "khabar": [
+    { "name": "प्रशासन", "key": "admin", "en": "Admin" },
+    { "name": "बाज़ार", "key": "market", "en": "Market" },
+    { "name": "शिक्षा", "key": "school", "en": "Education" },
+    { "name": "स्वास्थ्य", "key": "health", "en": "Health" },
+    { "name": "थारू संस्कृति", "key": "tharu", "en": "Tharu Culture" },
+    { "name": "VTR/पर्यटन", "key": "tourism", "en": "VTR / Tourism" },
+    { "name": "कार्यक्रम", "key": "event", "en": "Events" },
+    { "name": "अन्य", "key": "other", "en": "Other" }
+  ],
+  "dukaan": [
+    { "name": "मेडिकल", "en": "Medical" },
+    { "name": "किराना", "en": "Grocery" },
+    { "name": "मोबाइल", "en": "Mobile" },
+    { "name": "कपड़ा", "en": "Clothes" },
+    { "name": "कोचिंग", "en": "Coaching" },
+    { "name": "होटल/ढाबा", "en": "Hotel / Dhaba" },
+    { "name": "हार्डवेयर", "en": "Hardware" },
+    { "name": "सैलून", "en": "Salon" },
+    { "name": "क्लिनिक", "en": "Clinic" },
+    { "name": "अन्य", "en": "Other" }
+  ]
+}

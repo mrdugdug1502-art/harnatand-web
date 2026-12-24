@@ -1,0 +1,22 @@
+---
+layout: layouts/page.njk
+permalink: /dukaan/
+title: "हरनाटांड़ की दुकानें — मोबाइल नंबर, समय, पता | Harnatand Online"
+description: "हरनाटांड़ (बगहा-2, पश्चिम चंपारण) की दुकानें, मेडिकल, किराना, मोबाइल, कोचिंग और होटल — फोन नंबर, WhatsApp, समय और पता एक जगह। अपनी दुकान फ्री जोड़ें।"
+keywords: "हरनाटांड़ दुकान, Harnatand shops, हरनाटांड़ मेडिकल, हरनाटांड़ किराना, Harnatand bazar, बगहा 2 दुकान"
+sitemap_priority: "0.8"
+sitemap_changefreq: weekly
+crumbs:
+  - name: "दुकानें"
+---
+<div class="x-h"><div><h1 style="font: var(--weight-bold) clamp(24px, 5vw, 34px)/1.25 var(--x-font); margin:0" data-en="Shops in Harnatand">हरनाटांड़ की दुकानें</h1><p>Local shops &amp; offers</p></div></div>
+<div class="x-cards">
+  {%- if collections.dukaan.length %}
+  {%- for item in collections.dukaan %}
+  {% include "partials/dukaan-card.njk" %}
+  {%- endfor %}
+  {%- else %}
+  {% include "partials/dukaan-empty.njk" %}
+  {%- endif %}
+</div>
+<p style="margin-top:20px"><a class="x-b x-b--gold" href="/#jodein" data-en="➕ Add your shop for free">➕ अपनी दुकान फ्री जोड़ें</a></p>

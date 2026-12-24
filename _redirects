@@ -1,0 +1,13 @@
+# Old asset URLs (before the CMS rebuild) → new locations
+/hark.css /assets/hark.css 301
+/hark-hero.css /assets/hark-hero.css 301
+/hark.js /assets/hark.js 301
+/favicon-64.jpg /assets/img/favicon-64.jpg 301
+/logo-badge.jpg /assets/img/logo-badge.jpg 301
+/logo-badge-88.jpg /assets/img/logo-badge-88.jpg 301
+/logo-badge-240.jpg /assets/img/logo-badge-240.jpg 301
+/hero-bazar.jpg /uploads/hero-bazar.jpg 301
+/clinic.jpg /assets/img/clinic.jpg 301
+/tharu-culture.jpg /assets/img/tharu-culture.jpg 301
+/vtr-safari.jpg /assets/img/vtr-safari.jpg 301
+/khabar/harnatand-atikraman-hatao-abhiyan/harnatand-atikraman-hatao-abhiyan.jpg /uploads/harnatand-atikraman-hatao-abhiyan.jpg 301

@@ -1,0 +1,499 @@
+---
+permalink: /
+homePrefix: ""
+sitemap_priority: "1.0"
+sitemap_changefreq: daily
+---
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ site.seo.title }}</title>
+    <meta name="description" content="{{ site.seo.description }}" />
+    <link rel="canonical" href="https://harnatand.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://harnatand.com/" />
+    <meta property="og:site_name" content="Harnatand Online" />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:title" content="{{ site.seo.title }}" />
+    <meta property="og:description" content="{{ site.seo.description }}" />
+    <meta property="og:image" content="{{ site.seo.og_image | abs }}" />
+    <link rel="icon" href="/assets/img/favicon-64.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/hark.css" />
+    <link rel="stylesheet" href="/assets/hark-hero.css" />
+    <link rel="stylesheet" href="/assets/harnatand.css" />
+  </head>
+  <body>
+    <div class="page" id="top">
+      {% include "partials/header.njk" %}
+
+      <main class="main" style="padding:0;gap:0">
+        {% if site.announcement.show and site.announcement.text %}
+        <div class="x-announce" role="status"><div class="x-wrap">📢 {% if site.announcement.link %}<a href="{{ site.announcement.link }}">{{ site.announcement.text }}</a>{% else %}{{ site.announcement.text }}{% endif %}</div></div>
+        {% endif %}
+        <section class="x-hero">
+          <img src="{{ site.hero.image }}" alt="{{ site.hero.image_alt }}" />
+          <div class="x-wrap">
+            <img class="x-hero-badge" src="/assets/img/logo-badge-240.jpg" width="120" height="120" alt="Harnatand Online badge" />
+            <h1><span data-en="{{ site.hero.title_before_en }}">{{ site.hero.title_before }}</span><span class="x-gold" data-en="{{ site.hero.title_highlight_en }}">{{ site.hero.title_highlight }}</span><span data-en="{{ site.hero.title_after_en }}">{{ site.hero.title_after }}</span></h1>
+            <p data-en="{{ site.hero.subtitle_en }}">{{ site.hero.subtitle }}</p>
+            <p class="x-tagline" data-en="{{ site.hero.tagline_en }}">{{ site.hero.tagline }}</p>
+            <div class="x-search" role="search">
+              <input id="q" type="search" placeholder="डॉक्टर, दुकान या सेवा खोजें…" data-en-ph="Search doctors, shops or services…" aria-label="खोजें" data-en-aria="Search" />
+              <button type="button" id="q-go" data-en="Search">खोजें</button>
+            </div>
+            <p class="x-search-msg" id="q-msg" aria-live="polite"></p>
+            <div class="x-cta-row">
+              <a class="x-b x-b--gold" href="#jodein" data-en="➕ Add your shop for free">➕ अपनी दुकान फ्री जोड़ें</a>
+              <a class="x-b x-b--ghost" href="#doctors" data-en="🩺 See doctors">🩺 डॉक्टर देखें</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-stats">
+          <div class="x-wrap">
+            {%- for st in site.stats %}
+            <div class="x-stat"><b{% if st.value_en and st.value_en != st.value %} data-en="{{ st.value_en }}"{% endif %}>{{ st.value }}</b><span{% if st.label_en %} data-en="{{ st.label_en }}"{% endif %}>{{ st.label }}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+
+        <section class="x-sec" id="categories" data-nav="श्रेणियाँ" data-nav-en="Categories">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="What are you looking for?">क्या ढूँढ रहे हैं?</h2><p>Choose a category</p></div></div>
+            <div class="x-tiles">
+              <a class="x-tile" href="#doctors"><i>🩺</i><span data-en="Doctors &amp; Hospitals">डॉक्टर व अस्पताल</span></a>
+              <a class="x-tile" href="#shops"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span></a>
+              <a class="x-tile" href="#shops"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span></a>
+              <a class="x-tile" href="#schools"><i>📚</i><span data-en="Schools &amp; Coaching">स्कूल व कोचिंग</span></a>
+              <a class="x-tile" href="#numbers"><i>🏛️</i><span data-en="Govt Services">सरकारी सेवाएँ</span></a>
+              <a class="x-tile" href="#numbers"><i>🚑</i><span data-en="Emergency">इमरजेंसी</span></a>
+              <a class="x-tile" href="#vtr"><i>🐅</i><span data-en="Visit VTR">VTR घूमें</span></a>
+              <a class="x-tile" href="#tharu"><i>🎉</i><span data-en="Tharu Culture">थारू संस्कृति</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--tint" id="doctors" data-nav="डॉक्टर" data-nav-en="Doctors">
+          <div class="x-wrap">
+            <div class="x-split" style="margin-bottom:20px">
+              <img src="/assets/img/clinic.jpg" alt="हरनाटांड़ का एक क्लिनिक" loading="lazy" />
+              <div class="x-h"><div><h2 data-en="Doctors &amp; Clinics">डॉक्टर व क्लिनिक</h2><p>Doctors, clinics &amp; labs near Harnatand — tap to call</p></div></div>
+            </div>
+            <div class="x-cards">
+              <article class="x-card" data-search>
+                <span class="x-corner" data-en="24 hours">24 घंटे</span>
+                <h3>Kaji Health Care</h3>
+                <p class="x-meta">📍 Chhatraul</p>
+                <p class="x-meta">Ultrasound · Digital X-ray · Blood test</p>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917488119880">📞 Call</a></div>
+              </article>
+              <article class="x-card" data-search>
+                <h3>Family Health Care Center</h3>
+                <p class="x-meta">📍 Ghuskpur Road</p>
+                <p class="x-meta" data-en="🕘 9 am to 7 pm">🕘 सुबह 9 से शाम 7</p>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919330951594">📞 Call</a></div>
+              </article>
+              <article class="x-card" data-search>
+                <span class="x-corner" data-en="Govt">सरकारी</span>
+                <h3 data-en="Government Hospital (CHC) Harnatand">सरकारी अस्पताल (CHC) हरनाटांड़</h3>
+                <p class="x-meta" data-en="📍 Harnatand">📍 हरनाटांड़</p>
+                <span class="x-tag x-tag--green" data-en="PMJAY / Ayushman">PMJAY / आयुष्मान</span>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919470003205">📞 Call 9470003205</a></div>
+              </article>
+              <article class="x-card" data-search>
+                <h3>Janta Medical Hall</h3>
+                <p class="x-meta" data-en="🕘 6 am to 10 pm">🕘 सुबह 6 से रात 10</p>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919931811220">📞 Call</a></div>
+              </article>
+              <article class="x-card" data-search>
+                <h3>Thyrocare Blood Test</h3>
+                <p class="x-meta">📍 Laukariya</p>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917462959272">📞 Call</a></div>
+              </article>
+            </div>
+            <p class="x-soon" data-en="⏳ Coming soon: book OPD tokens online">⏳ जल्द आ रहा है: OPD टोकन ऑनलाइन बुक करें</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="shops" data-nav="दुकानें" data-nav-en="Shops">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="Shops &amp; Offers">दुकानें व ऑफ़र</h2><p>Local shops &amp; offers</p></div></div>
+            <div class="x-cards">
+              {%- if collections.dukaan.length %}
+              {%- for item in collections.dukaan | limit(12) %}
+              {% include "partials/dukaan-card.njk" %}
+              {%- endfor %}
+              {%- else %}
+              {% include "partials/dukaan-empty.njk" %}
+              {%- endif %}
+            </div>
+            {% if collections.dukaan.length > 12 %}<p style="margin-top:14px"><a class="x-b x-b--green" href="/dukaan/">सभी दुकानें देखें →</a></p>{% endif %}
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--tint" id="schools" data-nav="स्कूल" data-nav-en="Schools">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="Schools &amp; Coaching">स्कूल व कोचिंग</h2><p>Schools, college &amp; coaching</p></div></div>
+            <ul class="x-chips">
+              <li data-search>🏫 Christ Mission School <small>English medium, est. 2009</small></li>
+              <li data-search>🏫 Mother Teresa Memorial School</li>
+              <li data-search>🏫 R.K.C. Vidyalaya</li>
+              <li data-search>🏫 Little Flower School</li>
+              <li data-search>🏫 North Star School</li>
+              <li data-search>🏫 New Delhi Public School</li>
+              <li data-search>🎓 Tharuhat Mahavidyalaya <small>UG, BRABU</small></li>
+              <li data-search>✏️ Aayush Academy <small>coaching</small></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="x-sec" id="khabar" data-nav="खबर" data-nav-en="News">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="Harnatand News">हरनाटांड़ खबर</h2><p>Local news &amp; events · latest first</p></div></div>
+            {%- set khItems = collections.khabar | limit(12) %}
+            <div class="x-filter" role="group" aria-label="श्रेणी चुनें" data-en-aria="Choose a category">
+              <button type="button" data-filter="all" aria-pressed="true" data-en="All">सभी</button>
+              {%- for c in khItems | usedCats(categories.khabar) %}
+              <button type="button" data-filter="{{ c.key }}" aria-pressed="false" data-en="{{ c.en }}">{{ c.name }}</button>
+              {%- endfor %}
+            </div>
+            <div class="x-kh" id="kh-list">
+              {%- for item in khItems %}
+              {% include "partials/khabar-card.njk" %}
+              {%- endfor %}
+            </div>
+            <p style="margin-top:14px"><a class="x-b x-b--green" href="/khabar/">सभी खबरें देखें →</a></p>
+            <p class="x-kh-empty" id="kh-empty" hidden data-en="No news in this category yet.">इस श्रेणी में अभी कोई खबर नहीं।</p>
+            <div class="x-send">
+              <div>
+                <h3 data-en="Send news">खबर भेजें</h3>
+                <p data-en="Have news from your village? Send it on WhatsApp.">आपके गाँव की खबर हो तो WhatsApp करें</p>
+              </div>
+              <a class="x-b x-b--wa" href="https://wa.me/{{ site.contact.whatsapp }}?text=Namaste%2C%20Harnatand%20Online%20ke%20liye%20khabar%20bhejni%20hai" target="_blank" rel="noopener" data-en="💬 Send on WhatsApp">💬 WhatsApp पर भेजें</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--tint" id="tharu" data-nav="थारू संस्कृति" data-nav-en="Tharu Culture">
+          <div class="x-wrap x-split">
+            <img src="/assets/img/tharu-culture.jpg" alt="पारंपरिक पोशाक में नृत्य करती थारू महिलाएँ" loading="lazy" />
+            <div class="x-text">
+              <div class="x-h"><div><h2 data-en="Tharu Culture">थारू संस्कृति</h2><p>The Tharu way of life</p></div></div>
+              <p data-en="The Tharu community is the identity of Tharuhat — known for its traditions, dance and craft.">थारूहट की पहचान है थारू समाज — अपनी परंपरा, नृत्य और हुनर के लिए जाना जाता है।</p>
+              <ul class="x-facts">
+                <li data-en="Scheduled Tribe status since 2003">2003 से अनुसूचित जनजाति (Scheduled Tribe) का दर्जा</li>
+                <li data-en="Barna festival — a festival of nature and the forest">बरना पर्व — प्रकृति और जंगल का त्योहार</li>
+                <li data-en="A tradition of dowry-free weddings">दहेज-मुक्त शादियों की परंपरा</li>
+                <li data-en="150+ women work at the handloom centre">हथकरघा केंद्र में 150+ महिलाएँ काम करती हैं</li>
+              </ul>
+              <a class="x-b x-b--red" href="#khabar" data-en="Read more →">और पढ़ें →</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="vtr" data-nav="VTR घूमें" data-nav-en="Visit VTR">
+          <div class="x-wrap x-split x-split--flip">
+            <img src="/assets/img/vtr-safari.jpg" alt="साल के जंगल में सफारी जीप" loading="lazy" />
+            <div data-search>
+              <div class="x-h"><div><h2 data-en="Visit VTR — Valmiki Tiger Reserve">VTR घूमें — वाल्मीकि टाइगर रिज़र्व</h2><p data-en="Jungle safari · Harnatand to Valmikinagar about 26 km">Jungle safari · Harnatand से Valmikinagar लगभग 26 km</p></div></div>
+              <div class="x-gates"><span>🐅 Valmikinagar</span><span>🌿 Manguraha</span><span>🌳 Gobardhana</span></div>
+              <ul class="x-facts">
+                <li data-en="Safari timings: 6–10 am, 2–6 pm">सफारी समय: सुबह 6–10, दोपहर 2–6</li>
+                <li data-en="Closed on Tuesday">मंगलवार बंद (Closed on Tuesday)</li>
+              </ul>
+              <div class="x-prices">
+                <div><b>₹2,400</b><span data-en="Gypsy (6 people)">Gypsy (6 लोग)</span></div>
+                <div><b>₹400</b><span data-en="Canter / person">Canter / व्यक्ति</span></div>
+                <div><b>₹118</b><span data-en="Motor boat / person">Motor boat / व्यक्ति</span></div>
+              </div>
+              <a class="x-b x-b--green" href="https://ebooking.valmikitigerreserve.com" target="_blank" rel="noopener" data-en="🚙 Book a safari">🚙 सफारी बुक करें</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--tint" id="numbers" data-nav="ज़रूरी नंबर" data-nav-en="Key Numbers">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="Important Numbers">ज़रूरी नंबर</h2><p>Emergency &amp; police — tap to call</p></div></div>
+            <div class="x-sos">
+              {%- for e in site.emergency %}
+              <a href="tel:{{ e.tel }}" data-search><b>{{ e.number }}</b><span{% if e.label_en %} data-en="{{ e.label_en }}"{% endif %}>{{ e.label }}</span></a>
+              {%- endfor %}
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="jodein" data-nav="दुकान जोड़ें" data-nav-en="Add Shop">
+          <div class="x-wrap">
+            <div class="x-h"><div><h2 data-en="Add your shop for free">अपनी दुकान फ्री जोड़ें</h2><p data-en="Just 1 minute — fill in 5 essentials, the rest can come later.">सिर्फ 1 मिनट — 5 ज़रूरी जानकारी भरें, बाकी बाद में भी।</p></div></div>
+
+            <div class="x-form-card" id="jf-card">
+              <div class="x-fgrid" id="jf" role="group" aria-label="दुकान की जानकारी" data-en-aria="Shop details">
+                <div class="x-f">
+                  <label for="jf-name"><span data-en="Shop / clinic name">दुकान / क्लिनिक का नाम</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-name" type="text" autocomplete="organization" required aria-describedby="jf-name-err" />
+                  <p class="x-err" id="jf-name-err" hidden data-en="Please write your shop or clinic name.">कृपया दुकान या क्लिनिक का नाम लिखें।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-owner"><span data-en="Owner's name">मालिक का नाम</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-owner" type="text" autocomplete="name" required aria-describedby="jf-owner-err" />
+                  <p class="x-err" id="jf-owner-err" hidden data-en="Please write the owner's name.">कृपया मालिक का नाम लिखें।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-cat"><span data-en="Category">कैटेगरी</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <select class="x-in" id="jf-cat" required aria-describedby="jf-cat-err">
+                    <option value="" data-en="— Choose —">— चुनें —</option>
+                    <option value="डॉक्टर/क्लिनिक" data-en="Doctor / Clinic">डॉक्टर/क्लिनिक</option>
+                    <option value="मेडिकल स्टोर" data-en="Medical store">मेडिकल स्टोर</option>
+                    <option value="किराना/मार्ट" data-en="Grocery / Mart">किराना/मार्ट</option>
+                    <option value="कपड़े" data-en="Clothes">कपड़े</option>
+                    <option value="मोबाइल/इलेक्ट्रॉनिक्स" data-en="Mobile / Electronics">मोबाइल/इलेक्ट्रॉनिक्स</option>
+                    <option value="हार्डवेयर" data-en="Hardware">हार्डवेयर</option>
+                    <option value="कोचिंग/स्कूल" data-en="Coaching / School">कोचिंग/स्कूल</option>
+                    <option value="होटल/खाना" data-en="Hotel / Food">होटल/खाना</option>
+                    <option value="सेवा (CSC, बैंक मित्र)" data-en="Services (CSC, Bank Mitra)">सेवा (CSC, बैंक मित्र)</option>
+                    <option value="मिस्त्री/मैकेनिक" data-en="Mistri / Mechanic">मिस्त्री/मैकेनिक</option>
+                    <option value="अन्य" data-en="Other">अन्य</option>
+                  </select>
+                  <p class="x-err" id="jf-cat-err" hidden data-en="Please choose a category.">कृपया एक कैटेगरी चुनें।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-mob"><span data-en="Mobile number">मोबाइल नंबर</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-mob" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210" required aria-describedby="jf-mob-err" />
+                  <p class="x-err" id="jf-mob-err" hidden data-en="Please write a 10-digit mobile number.">कृपया 10 अंकों का मोबाइल नंबर लिखें।</p>
+                  <label class="x-check"><input type="checkbox" id="jf-wa" checked /><span data-en="This number has WhatsApp">इसी नंबर पर WhatsApp है</span></label>
+                </div>
+                <div class="x-f x-f--full">
+                  <label for="jf-place"><span data-en="Location — village/mohalla + landmark">जगह — गाँव/मोहल्ला + लैंडमार्क</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-place" type="text" placeholder="जैसे: छतरौल रोड, CHC के पास" data-en-ph="e.g. Chhatraul Road, near CHC" required aria-describedby="jf-place-err" />
+                  <p class="x-err" id="jf-place-err" hidden data-en="Please write the village/mohalla and a landmark.">कृपया गाँव/मोहल्ला और लैंडमार्क लिखें।</p>
+                </div>
+              </div>
+
+              <details class="x-more">
+                <summary data-en="More details (optional)">और जानकारी (वैकल्पिक)</summary>
+                <div class="x-fgrid">
+                  <div class="x-f">
+                    <label for="jf-time" data-en="Opening hours">खुलने का समय</label>
+                    <input class="x-in" id="jf-time" type="text" placeholder="सुबह 8 से रात 9, रविवार बंद" data-en-ph="8 am to 9 pm, closed Sunday" />
+                  </div>
+                  <div class="x-f">
+                    <label for="jf-items" data-en="What do you sell / offer">क्या मिलता है</label>
+                    <input class="x-in" id="jf-items" type="text" />
+                  </div>
+                  <div class="x-f">
+                    <label for="jf-offer" data-en="Offer">ऑफर</label>
+                    <input class="x-in" id="jf-offer" type="text" placeholder="जैसे: 10% छूट" data-en-ph="e.g. 10% off" />
+                  </div>
+                  <div class="x-f">
+                    <span class="x-flabel" data-en="Shop photo">दुकान की फोटो</span>
+                    <p class="x-hint" data-en="📷 Send the photo along when WhatsApp opens">📷 WhatsApp खुलने पर फोटो साथ में भेजें</p>
+                  </div>
+                  <div class="x-f">
+                    <span class="x-flabel" data-en="Location on map">मैप पर लोकेशन</span>
+                    <div class="x-loc">
+                      <button type="button" class="x-b x-b--gold" id="jf-loc" data-en="📍 Add my location">📍 मेरी लोकेशन जोड़ें</button>
+                      <p class="x-ok" id="jf-loc-ok" hidden aria-live="polite" data-en="✓ Location added">✓ लोकेशन जुड़ गई</p>
+                      <p class="x-hint" id="jf-loc-fail" hidden aria-live="polite" data-en="Couldn't get the location — the landmark is enough">लोकेशन नहीं मिली, लैंडमार्क काफी है</p>
+                    </div>
+                  </div>
+                  <div class="x-f">
+                    <span class="x-flabel" id="jf-del-l" data-en="Home delivery?">होम डिलीवरी?</span>
+                    <div class="x-radios" role="radiogroup" aria-labelledby="jf-del-l">
+                      <label class="x-check"><input type="radio" name="jf-del" value="हाँ" /><span data-en="Yes">हाँ</span></label>
+                      <label class="x-check"><input type="radio" name="jf-del" value="नहीं" /><span data-en="No">नहीं</span></label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="x-agree">
+                <label class="x-check"><input type="checkbox" id="jf-ok" required aria-describedby="jf-ok-err" /><span><span data-en="I confirm the information given is correct">मैं मानता/मानती हूँ कि दी गई जानकारी सही है</span> <span class="x-req" aria-hidden="true">*</span></span></label>
+                <p class="x-err" id="jf-ok-err" hidden data-en="Please tick this box to confirm.">कृपया यह बॉक्स टिक करें।</p>
+              </div>
+              <button type="button" class="x-b x-b--wa x-big" id="jf-go" data-en="Add for free">फ्री में जोड़ें</button>
+              <p class="x-sub"><a href="https://wa.me/{{ site.contact.whatsapp }}?text=Namaste%2C%20mujhe%20Harnatand.com%20par%20Featured%20listing%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" rel="noopener" data-en="WhatsApp us for a Featured listing">Featured लिस्टिंग के लिए WhatsApp करें</a></p>
+            </div>
+
+            <div class="x-done" id="jf-done" hidden tabindex="-1" aria-live="polite">
+              <b aria-hidden="true">✅</b>
+              <p data-en="Thank you! Press Send on WhatsApp — your shop will be added within 24 hours.">धन्यवाद! WhatsApp पर Send दबाएँ, 24 घंटे में आपकी दुकान जुड़ जाएगी।</p>
+              <div class="x-cta-row">
+                <a class="x-b x-b--wa" id="jf-again" href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener" data-en="💬 Open WhatsApp again">💬 WhatsApp फिर से खोलें</a>
+                <button type="button" class="x-b x-b--ghost" id="jf-back" data-en="✏️ Edit details">✏️ जानकारी बदलें</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="join">
+          <div class="x-wrap">
+            <div class="x-join">
+              <h2><span data-en="Is your shop/clinic listed here?">क्या आपकी दुकान/क्लिनिक यहाँ है?</span><br /><span data-en="Add it free">फ्री में जोड़ें</span></h2>
+              <p>Shop, clinic, school or service — list it free on Harnatand Online</p>
+              <a class="x-b x-b--wa" href="https://wa.me/{{ site.contact.whatsapp }}?text=Namaste%2C%20mujhe%20Harnatand.com%20par%20apni%20dukaan%20jodni%20hai" target="_blank" rel="noopener" data-en="💬 Join on WhatsApp">💬 WhatsApp पर जुड़ें</a>
+              <div class="x-contact">
+                <h3 data-en="Contact us">संपर्क करें</h3>
+                <p>{{ site.contact.name }}, Harnatand Online · WhatsApp {{ site.contact.whatsapp_handle }}</p>
+                <div class="x-cta-row">
+                  <a class="x-b x-b--wa" href="https://wa.me/{{ site.contact.whatsapp }}?text=Namaste%2C%20mujhe%20Harnatand.com%20par%20apni%20dukaan%20jodni%20hai" target="_blank" rel="noopener">💬 WhatsApp</a>
+                  <a class="x-b x-b--gold" href="tel:{{ site.contact.phone }}">📞 Call</a>
+                  <a class="x-b x-b--ghost" href="mailto:{{ site.contact.email }}">✉️ Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {% include "partials/footer.njk" %}
+    </div>
+    <script src="/assets/hark.js"></script>
+    <script>
+      (function () {
+        var q = document.getElementById("q"), go = document.getElementById("q-go"), msg = document.getElementById("q-msg");
+        function find() {
+          var term = q.value.trim().toLowerCase();
+          document.querySelectorAll(".x-hit").forEach(function (el) { el.classList.remove("x-hit"); });
+          var en = lang === "en";
+          if (!term) { msg.textContent = en ? "Type something — e.g. doctor, school, VTR" : "कुछ लिखें — जैसे: doctor, school, VTR"; q.focus(); return; }
+          var items = document.querySelectorAll("[data-search]"), hit = null;
+          for (var i = 0; i < items.length; i++) { if (!items[i].hidden && items[i].textContent.toLowerCase().indexOf(term) > -1) { hit = items[i]; break; } }
+          if (hit) { msg.textContent = en ? "Found ✓" : "मिल गया ✓"; hit.classList.add("x-hit"); hit.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          else { msg.textContent = en ? "Nothing found — Try: doctor, school, VTR" : "कुछ नहीं मिला — Try: doctor, school, VTR"; }
+        }
+        go.addEventListener("click", find);
+        q.addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
+
+        /* khabar filter */
+        var fBtns = document.querySelectorAll(".x-filter button"), kh = document.querySelectorAll("#kh-list article"), khEmpty = document.getElementById("kh-empty");
+        fBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var f = b.getAttribute("data-filter"), shown = 0;
+            fBtns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+            kh.forEach(function (a) { var on = f === "all" || a.getAttribute("data-cat") === f; a.hidden = !on; if (on) shown++; });
+            khEmpty.hidden = shown > 0;
+          });
+        });
+
+        /* Hindi / English, remembered for this visit only */
+        var lang = "hi";
+        var txt = document.querySelectorAll("[data-en]"), ph = document.querySelectorAll("[data-en-ph]"), ar = document.querySelectorAll("[data-en-aria]");
+        txt.forEach(function (el) { el.setAttribute("data-hi", el.textContent); });
+        ph.forEach(function (el) { el.setAttribute("data-hi-ph", el.getAttribute("placeholder")); });
+        ar.forEach(function (el) { el.setAttribute("data-hi-aria", el.getAttribute("aria-label")); });
+        var navHi = {};
+        document.querySelectorAll("section[data-nav-en]").forEach(function (s) { navHi[s.id] = s.getAttribute("data-nav"); });
+        function setLang(l) {
+          lang = l;
+          var en = l === "en";
+          document.documentElement.lang = l;
+          txt.forEach(function (el) { el.textContent = el.getAttribute(en ? "data-en" : "data-hi"); });
+          ph.forEach(function (el) { el.setAttribute("placeholder", el.getAttribute(en ? "data-en-ph" : "data-hi-ph")); });
+          ar.forEach(function (el) { el.setAttribute("aria-label", el.getAttribute(en ? "data-en-aria" : "data-hi-aria")); });
+          document.querySelectorAll("section[data-nav-en]").forEach(function (s) {
+            document.querySelectorAll('.foot nav a[href="#' + s.id + '"]').forEach(function (a) { a.textContent = en ? s.getAttribute("data-nav-en") : navHi[s.id]; });
+          });
+          document.querySelectorAll(".x-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+          if (msg.textContent) msg.textContent = "";
+        }
+        document.querySelectorAll(".x-lang button").forEach(function (b) {
+          b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+        });
+      })();
+    </script>
+    <script>
+      /* shop registration → WhatsApp */
+      (function () {
+        function $(id) { return document.getElementById(id); }
+        var WA = "https://wa.me/{{ site.contact.whatsapp }}?text=";
+        var card = $("jf-card"), done = $("jf-done"), go = $("jf-go"), locBtn = $("jf-loc");
+        var mapsLink = "";
+
+        function cleanMobile(v) {
+          var d = v.replace(/\D/g, "");
+          if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+          if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+          return d;
+        }
+        var rules = [
+          { id: "jf-name", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-owner", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-cat", ok: function (el) { return el.value !== ""; } },
+          { id: "jf-mob", ok: function (el) { return /^\d{10}$/.test(cleanMobile(el.value)); } },
+          { id: "jf-place", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-ok", ok: function (el) { return el.checked; } }
+        ];
+        function check(r) {
+          var el = $(r.id), good = r.ok(el);
+          $(r.id + "-err").hidden = good;
+          el.setAttribute("aria-invalid", good ? "false" : "true");
+          return good;
+        }
+        rules.forEach(function (r) {
+          var el = $(r.id);
+          el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", function () {
+            if (el.getAttribute("aria-invalid") === "true") check(r);
+          });
+        });
+
+        locBtn.addEventListener("click", function () {
+          $("jf-loc-ok").hidden = true; $("jf-loc-fail").hidden = true;
+          function fail() { mapsLink = ""; locBtn.disabled = false; $("jf-loc-fail").hidden = false; }
+          if (!navigator.geolocation) { fail(); return; }
+          locBtn.disabled = true;
+          try {
+            navigator.geolocation.getCurrentPosition(function (p) {
+              mapsLink = "https://maps.google.com/?q=" + p.coords.latitude.toFixed(6) + "," + p.coords.longitude.toFixed(6);
+              locBtn.disabled = false; $("jf-loc-ok").hidden = false;
+            }, fail, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+          } catch (e) { fail(); }
+        });
+
+        go.addEventListener("click", function () {
+          var firstBad = null;
+          rules.forEach(function (r) { if (!check(r) && !firstBad) firstBad = $(r.id); });
+          if (firstBad) { firstBad.focus(); firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+          var v = function (id) { return $(id).value.trim(); };
+          var del = document.querySelector('input[name="jf-del"]:checked');
+          var lines = [
+            "🛍️ नई दुकान — Harnatand Online",
+            "नाम: " + v("jf-name"),
+            "मालिक: " + v("jf-owner"),
+            "कैटेगरी: " + $("jf-cat").value,
+            "मोबाइल: " + cleanMobile($("jf-mob").value) + " (WhatsApp: " + ($("jf-wa").checked ? "हाँ" : "नहीं") + ")",
+            "जगह: " + v("jf-place")
+          ];
+          if (v("jf-time")) lines.push("समय: " + v("jf-time"));
+          if (v("jf-items")) lines.push("मिलता है: " + v("jf-items"));
+          if (v("jf-offer")) lines.push("ऑफर: " + v("jf-offer"));
+          if (del) lines.push("डिलीवरी: " + del.value);
+          if (mapsLink) lines.push("लोकेशन: " + mapsLink);
+          lines.push("📷 फोटो साथ भेज रहा हूँ");
+
+          var url = WA + encodeURIComponent(lines.join("\n"));
+          $("jf-again").href = url;
+          window.open(url, "_blank", "noopener");
+          card.hidden = true;
+          done.hidden = false;
+          done.focus({ preventScroll: true });
+          done.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        $("jf-back").addEventListener("click", function () {
+          done.hidden = true;
+          card.hidden = false;
+          $("jf-name").focus();
+        });
+      })();
+    </script>
+  </body>
+</html>

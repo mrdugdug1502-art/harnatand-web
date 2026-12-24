@@ -1,0 +1,177 @@
+---
+sitemap_priority: "0.8"
+sitemap_changefreq: weekly
+---
+{%- set canonical = site.url + page.url -%}
+{%- set pageTitle = seo_title or (title + " | Harnatand News") -%}
+{%- set metaDesc = description or summary or title -%}
+{%- set ogImage = (image or site.seo.og_image) | abs -%}
+{%- set imgDim = image | imgSize -%}
+{%- set published = page.date | isoIST -%}
+{%- set modifiedIso = (modified | isoIST) if modified else published -%}
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ metaDesc }}" />
+    {% if keywords %}<meta name="keywords" content="{{ keywords }}" />{% endif %}
+    <link rel="canonical" href="{{ canonical }}" />
+    <link rel="icon" type="image/jpeg" href="/assets/img/favicon-64.jpg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{ pageTitle }}" />
+    <meta property="og:description" content="{{ metaDesc }}" />
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:image" content="{{ ogImage }}" />
+    {% if imgDim %}<meta property="og:image:width" content="{{ imgDim.width }}" />
+    <meta property="og:image:height" content="{{ imgDim.height }}" />{% endif %}
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:site_name" content="{{ site.name_hi }}" />
+    <meta property="article:published_time" content="{{ published }}" />
+    <meta property="article:modified_time" content="{{ modifiedIso }}" />
+    {% if category %}<meta property="article:section" content="{{ category }}" />{% endif %}
+    <meta name="twitter:card" content="{{ 'summary_large_image' if image else 'summary' }}" />
+    <meta name="twitter:title" content="{{ pageTitle }}" />
+    <meta name="twitter:description" content="{{ metaDesc }}" />
+    <meta name="twitter:image" content="{{ ogImage }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/hark.css" />
+    <link rel="stylesheet" href="/assets/hark-hero.css" />
+    {%- set ldArticle = {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": title,
+      "description": metaDesc,
+      "image": [ogImage],
+      "datePublished": published,
+      "dateModified": modifiedIso,
+      "inLanguage": "hi-IN",
+      "articleSection": category,
+      "keywords": keywords,
+      "author": { "@type": "Organization", "name": site.name, "url": site.url + "/" },
+      "publisher": { "@type": "Organization", "name": site.name, "logo": { "@type": "ImageObject", "url": site.url + "/assets/img/logo-badge-240.jpg" } },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": canonical }
+    } %}
+    <script type="application/ld+json">
+{{ ldArticle | jsonld | safe }}
+    </script>
+    {%- if faq and faq.length %}
+    {%- set faqItems = [] %}
+    {%- for f in faq %}{% set faqItems = (faqItems.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }), faqItems) %}{% endfor %}
+    <script type="application/ld+json">
+{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems } | jsonld | safe }}
+    </script>
+    {%- endif %}
+    <script type="application/ld+json">
+{{ { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "होम", "item": site.url + "/" },
+      { "@type": "ListItem", "position": 2, "name": "खबर", "item": site.url + "/khabar/" },
+      { "@type": "ListItem", "position": 3, "name": short_title or title, "item": canonical }
+    ] } | jsonld | safe }}
+    </script>
+    <style>
+      .x-brand { --x-green: light-dark(#185C2E, #8fd3a4); --x-marigold: #F2B233; --x-vermilion: light-dark(#C23A22, #F28A75); --x-cream: light-dark(#FFF8E7, var(--fill-tertiary)); }
+      .x-article { width: 100%; max-width: 720px; margin-inline: auto; display: grid; gap: 16px; }
+      .x-mast { display: flex; align-items: center; gap: 12px; padding-block: 8px 12px; border-bottom: 3px solid var(--x-marigold); }
+      .x-mast a { display: inline-flex; align-items: center; gap: 12px; min-height: var(--tap); color: var(--x-green); font: var(--type-heading); text-decoration: none; }
+      .x-mast img { width: 44px; height: 44px; border-radius: 50%; display: block; }
+      .x-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font: var(--type-small); color: var(--text-secondary); }
+      .x-crumbs li + li::before { content: "›"; margin-right: 8px; }
+      .x-crumbs li { display: inline-flex; align-items: center; }
+      .x-crumbs a { color: var(--x-green); display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
+      .x-title h1 { margin: 0; font: var(--type-title); color: var(--text-primary); }
+      .x-dateline { margin: 8px 0 0; font: var(--type-small); color: var(--text-secondary); }
+      .x-dateline::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--x-vermilion); vertical-align: middle; }
+      .x-article .prose h2, .x-article .head h2 { color: var(--x-green); }
+      .x-article .prose h2 { font: var(--type-heading); margin: 24px 0 8px; }
+      .x-article .prose ul, .x-article .prose ol { padding-left: 1.4em; }
+      .x-article .prose li { margin-block: 6px; }
+      .x-cta { padding: 20px; border-radius: var(--r-l); background: var(--x-cream); border: 1px solid var(--stroke-secondary); border-left: 6px solid var(--x-marigold); display: grid; gap: 12px; }
+      .x-cta h2 { margin: 0; font: var(--type-heading); color: var(--x-green); }
+      .x-cta p { margin: 0; font: var(--type-body); color: var(--text-primary); }
+      .x-faq { display: grid; gap: 8px; }
+      .x-faq details { border-radius: var(--r-s); background: var(--fill-tertiary); padding: 0 16px; }
+      .x-faq summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font: var(--type-label); color: var(--text-primary); padding-block: 10px; }
+      .x-faq details p { margin: 0; padding-bottom: 14px; font: var(--type-body); color: var(--text-secondary); }
+    </style>
+  </head>
+  <body>
+    <div class="page x-brand" id="top">
+      <header class="x-mast">
+        <a href="/"><img src="/assets/img/logo-badge-88.jpg" alt="" width="44" height="44" />{{ site.name_hi }}</a>
+      </header>
+      <main class="main">
+        <article class="x-article">
+          <nav class="x-crumbs" aria-label="ब्रेडक्रंब">
+            <ol>
+              <li><a href="/">होम</a></li>
+              <li><a href="/khabar/">खबर</a></li>
+              <li aria-current="page">{{ short_title or title }}</li>
+            </ol>
+          </nav>
+
+          <div class="x-title">
+            <h1>{{ title }}</h1>
+            <p class="x-dateline"><time datetime="{{ published }}">{{ location or "हरनाटांड़ (बगहा-2, पश्चिम चंपारण)" }} | {{ page.date | hindiDate }} | {{ site.name_hi }}</time></p>
+          </div>
+
+          {%- if image %}
+          <figure class="band">
+            <img src="{{ image }}" alt="{{ image_alt or title }}"{% if imgDim %} width="{{ imgDim.width }}" height="{{ imgDim.height }}"{% endif %} loading="eager" />
+            {% if image_caption %}<figcaption>{{ image_caption }}</figcaption>{% endif %}
+          </figure>
+          {%- endif %}
+
+          <div class="prose">
+{{ content | safe }}
+            {%- if source_name and source_name != site.name_hi %}
+            <p><small>स्रोत: {% if source_url %}<a class="link" href="{{ source_url }}" target="_blank" rel="noopener nofollow">{{ source_name }}</a>{% else %}{{ source_name }}{% endif %}</small></p>
+            {%- endif %}
+          </div>
+
+          <aside class="x-cta" aria-labelledby="cta-title">
+            <h2 id="cta-title">अपनी दुकान ऑनलाइन लाएं, बिल्कुल फ्री</h2>
+            <p>अगर आपकी दुकान को सड़क से पीछे जाना पड़ रहा है, तो ग्राहक आपको ढूंढ न पाएं, ऐसा न हो। हरनाटांड़ ऑनलाइन पर अपनी दुकान का नाम, नंबर, समय और फोटो फ्री में जोड़ें, ताकि ग्राहक आपको फोन या WhatsApp से सीधे संपर्क कर सकें।</p>
+            <div class="links">
+              <a class="btn" href="/#jodein">अपनी दुकान फ्री जोड़ें</a>
+              <a class="btn" href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener">WhatsApp करें: {{ site.contact.whatsapp | waDisplay }}</a>
+            </div>
+          </aside>
+
+          {%- if faq and faq.length %}
+          <section class="section" id="faq">
+            <div class="head"><h2>अक्सर पूछे जाने वाले सवाल</h2></div>
+            <div class="x-faq">
+              {%- for f in faq %}
+              <details>
+                <summary>{{ f.q }}</summary>
+                <p>{{ f.a }}</p>
+              </details>
+              {%- endfor %}
+            </div>
+          </section>
+          {%- endif %}
+
+          <div class="prose">
+            <p>हरनाटांड़ की हर खबर, हर जानकारी एक ही जगह। ऐसी ही लोकल खबरों के लिए <a class="link" href="{{ site.url }}/">harnatand.com</a> से जुड़े रहें।</p>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://wa.me/?text={{ (pageTitle + ' ' + canonical) | urlenc }}" target="_blank" rel="noopener">WhatsApp पर शेयर करें</a>
+            <a class="btn" href="/khabar/">← सभी खबरें</a>
+          </div>
+        </article>
+      </main>
+      <footer class="foot">
+        <p><strong>हरनाटांड़ की हर खबर, हर जानकारी एक ही जगह</strong></p>
+        <a class="link" href="/">हरनाटांड़ ऑनलाइन होम</a>
+      </footer>
+    </div>
+    <script src="/assets/hark.js"></script>
+  </body>
+</html>

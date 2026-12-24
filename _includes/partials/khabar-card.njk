@@ -1,0 +1,9 @@
+{%- set kc = item.data -%}
+<article data-cat="{{ kc.category | catKey(categories.khabar) }}" data-search>
+  <p class="x-kh__top"><span class="x-cat">{{ kc.category }}</span><span>{% if kc.date_label %}{{ kc.date_label }}{% else %}{{ item.date | hindiDate }}{% endif %}</span>{% if kc.badge %}<span class="x-new">{{ kc.badge }}</span>{% endif %}</p>
+  <h3><a href="{{ item.url }}">{{ kc.title }}</a></h3>
+  {%- set ktext = kc.summary or kc.description %}
+  {% if ktext %}<p>{{ ktext }}</p>{% endif %}
+  <p><a class="link" href="{{ item.url }}" data-en="Read full story →">पूरी खबर पढ़ें →</a></p>
+  {% if kc.source_name %}<p class="x-src"><span>स्रोत: {% if kc.source_url %}<a href="{{ kc.source_url }}" target="_blank" rel="noopener nofollow">{{ kc.source_name }}</a>{% else %}{{ kc.source_name }}{% endif %}</span></p>{% endif %}
+</article>

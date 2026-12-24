@@ -1,0 +1,55 @@
+---
+layout: layouts/page.njk
+sitemap_priority: "0.7"
+sitemap_changefreq: monthly
+eleventyComputed:
+  title: "{{ name }}{% if category %} — {{ category }}{% endif %}, हरनाटांड़ | फोन नंबर, समय, पता"
+  meta_description: "{{ description or (name + ', ' + (address or 'हरनाटांड़')) }} — फोन, WhatsApp, समय और पता। Harnatand Online."
+  ogimage: "{{ photo }}"
+  crumbs:
+    - name: "दुकानें"
+      url: "/dukaan/"
+    - name: "{{ name }}"
+---
+{%- set canon = site.url + page.url -%}
+{%- set ldBiz = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": canon + "#business",
+  "name": name,
+  "url": canon,
+  "description": description,
+  "telephone": (phone | telIN) if phone else undefined,
+  "image": (photo | abs) if photo else undefined,
+  "address": { "@type": "PostalAddress", "streetAddress": address, "addressLocality": "हरनाटांड़", "addressRegion": "बिहार", "postalCode": "845105", "addressCountry": "IN" }
+} -%}
+{%- set ldCrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "होम", "item": site.url + "/" },
+  { "@type": "ListItem", "position": 2, "name": "दुकानें", "item": site.url + "/dukaan/" },
+  { "@type": "ListItem", "position": 3, "name": name, "item": canon }
+] } -%}
+<script type="application/ld+json">
+{{ ldBiz | jsonld | safe }}
+</script>
+<script type="application/ld+json">
+{{ ldCrumb | jsonld | safe }}
+</script>
+<article class="x-shop{% if featured %} x-shop--featured{% endif %}">
+  {% if photo %}<img class="x-shop-photo" src="{{ photo }}" alt="{{ name }}" />{% endif %}
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    {% if category %}<span class="x-tag">{{ category }}</span>{% endif %}
+    {% if verified %}<span class="x-tag x-tag--green">✓ वेरिफाइड</span>{% endif %}
+    {% if featured %}<span class="x-tag">⭐ Featured</span>{% endif %}
+  </div>
+  <h1>{{ name }}</h1>
+  {% if owner %}<p class="x-meta">👤 {{ owner }}</p>{% endif %}
+  {% if address %}<p class="x-meta">📍 {{ address }}</p>{% endif %}
+  {% if timing %}<p class="x-meta">🕘 {{ timing }}</p>{% endif %}
+  {% if description %}<div class="x-desc"><p>{{ description }}</p></div>{% endif %}
+  {% if content | trim %}<div class="x-desc">{{ content | safe }}</div>{% endif %}
+  <div class="x-cta-row" style="margin-top:4px">
+    {% if phone %}<a class="x-b x-b--green" href="tel:{{ phone | telIN }}">📞 Call {{ phone }}</a>{% endif %}
+    {% if whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ whatsapp | waIN }}?text={{ ('Namaste, Harnatand.com par aapki dukaan dekhi — ' + name) | urlenc }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
+  </div>
+</article>
+<p style="margin-top:20px"><a class="x-b x-b--ghost" href="/dukaan/" style="background:var(--x-forest)">← सभी दुकानें</a></p>

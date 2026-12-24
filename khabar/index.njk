@@ -1,0 +1,39 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: collections.khabar
+  size: 20
+  alias: newsPage
+permalink: "{% if pagination.pageNumber == 0 %}/khabar/{% else %}/khabar/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+sitemap_priority: "0.9"
+sitemap_changefreq: daily
+keywords: "हरनाटांड़ खबर, Harnatand news, हरनाटांड़ समाचार, बगहा 2 खबर, Bagaha news, पश्चिम चंपारण खबर, थरुहट खबर"
+eleventyComputed:
+  title: "{% if pagination.pageNumber == 0 %}हरनाटांड़ खबर — ताज़ा लोकल समाचार | Harnatand News{% else %}हरनाटांड़ खबर — पेज {{ pagination.pageNumber + 1 }} | Harnatand News{% endif %}"
+  description: "हरनाटांड़ (बगहा-2, पश्चिम चंपारण) की ताज़ा खबरें — प्रशासन, बाज़ार, स्कूल, स्वास्थ्य, थारू संस्कृति और VTR। Harnatand Online पर हर लोकल खबर एक जगह।"
+  prevUrl: "{{ pagination.href.previous or '' }}"
+  nextUrl: "{{ pagination.href.next or '' }}"
+  crumbs:
+    - name: "खबर"
+      url: "{% if pagination.pageNumber > 0 %}/khabar/{% endif %}"
+    - name: "{% if pagination.pageNumber > 0 %}पेज {{ pagination.pageNumber + 1 }}{% endif %}"
+---
+<div class="x-h"><div><h1 class="x-h2" style="font: var(--weight-bold) clamp(24px, 5vw, 34px)/1.25 var(--x-font); margin:0" data-en="Harnatand News">हरनाटांड़ खबर</h1><p>Local news &amp; events · latest first{% if pagination.pageNumber > 0 %} · पेज {{ pagination.pageNumber + 1 }}{% endif %}</p></div></div>
+<div class="x-kh">
+  {%- for item in newsPage %}
+  {% include "partials/khabar-card.njk" %}
+  {%- endfor %}
+</div>
+{%- if pagination.pages.length > 1 %}
+<nav class="x-pager" aria-label="पेज">
+  {% if pagination.href.previous %}<a class="x-b x-b--green" href="{{ pagination.href.previous }}">← नई खबरें</a>{% else %}<span></span>{% endif %}
+  {% if pagination.href.next %}<a class="x-b x-b--green" href="{{ pagination.href.next }}">पुरानी खबरें →</a>{% endif %}
+</nav>
+{%- endif %}
+<div class="x-send">
+  <div>
+    <h3 data-en="Send news">खबर भेजें</h3>
+    <p data-en="Have news from your village? Send it on WhatsApp.">आपके गाँव की खबर हो तो WhatsApp करें</p>
+  </div>
+  <a class="x-b x-b--wa" href="https://wa.me/{{ site.contact.whatsapp }}?text=Namaste%2C%20Harnatand%20Online%20ke%20liye%20khabar%20bhejni%20hai" target="_blank" rel="noopener" data-en="💬 Send on WhatsApp">💬 WhatsApp पर भेजें</a>
+</div>

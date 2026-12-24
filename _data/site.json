@@ -1,0 +1,51 @@
+{
+  "url": "https://harnatand.com",
+  "name": "Harnatand Online",
+  "name_hi": "हरनाटांड़ ऑनलाइन",
+  "seo": {
+    "title": "Harnatand Online — थरुहट की राजधानी | हरनाटांड़ के डॉक्टर, दुकान, खबर",
+    "description": "हरनाटांड़ (बगहा-2, पश्चिम चंपारण) के डॉक्टर, दुकान, स्कूल, खबर और VTR घूमने की जानकारी एक जगह। Harnatand Online.",
+    "og_image": "/assets/img/logo-badge.jpg"
+  },
+  "announcement": {
+    "show": false,
+    "text": "",
+    "link": ""
+  },
+  "hero": {
+    "title_before": "हरनाटांड़ — ",
+    "title_highlight": "थारूहट की राजधानी",
+    "title_after": ", अब ऑनलाइन",
+    "subtitle": "डॉक्टर, दुकान, स्कूल, सरकारी सेवा और VTR घूमना — सब एक जगह",
+    "tagline": "आपके क्षेत्र की हर खबर, हर जानकारी एक ही जगह",
+    "image": "/uploads/hero-bazar.jpg",
+    "image_alt": "हरनाटांड़ का रंगीन बाज़ार, पीछे जंगल और पहाड़ियाँ",
+    "title_before_en": "Harnatand — ",
+    "title_highlight_en": "Capital of Tharuhat",
+    "title_after_en": ", now online",
+    "subtitle_en": "Doctors, shops, schools, government services and VTR trips — all in one place",
+    "tagline_en": "Every news and every detail of your area, in one place"
+  },
+  "contact": {
+    "name": "Ravi Gupta",
+    "whatsapp": "918405015293",
+    "whatsapp_display": "+91 84050 15293",
+    "whatsapp_handle": "@harnatandonline",
+    "phone": "+918405015293",
+    "email": "Helpravigupta@gmail.com",
+    "address": "हरनाटांड़, बगहा-2, पश्चिम चंपारण, बिहार 845105",
+    "address_en": "Harnatand, Bagaha-2, West Champaran, Bihar 845105"
+  },
+  "stats": [
+    { "value": "25", "value_en": "25", "label": "पंचायत (Bagaha-2)", "label_en": "Panchayats (Bagaha-2)" },
+    { "value": "223", "value_en": "223", "label": "गाँव", "label_en": "Villages" },
+    { "value": "~3.1 लाख", "value_en": "~3.1 lakh", "label": "लोग", "label_en": "People" },
+    { "value": "6.09 लाख", "value_en": "6.09 lakh", "label": "VTR पर्यटक (2025-26)", "label_en": "VTR tourists (2025-26)" }
+  ],
+  "emergency": [
+    { "number": "112", "tel": "112", "label": "🚓 पुलिस", "label_en": "🚓 Police" },
+    { "number": "102", "tel": "102", "label": "🚑 एम्बुलेंस", "label_en": "🚑 Ambulance" },
+    { "number": "90318 27018", "tel": "+919031827018", "label": "Laukaria थाना", "label_en": "Laukaria Police Station" },
+    { "number": "90318 27026", "tel": "+919031827026", "label": "महिला थाना बगहा", "label_en": "Women Police Station Bagaha" }
+  ]
+}
