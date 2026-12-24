@@ -20,6 +20,18 @@ logo_url: /assets/img/logo-badge-240.jpg
 media_folder: uploads
 public_folder: /uploads
 
+# Photos are shrunk in the browser before upload (phone photos are big)
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
 slug:
   encoding: ascii
   clean_accents: true
