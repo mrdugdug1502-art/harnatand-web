@@ -7,7 +7,7 @@ phone: '7487827471'
 whatsapp: '8252037416'
 timing: सुबह 11:00 – रात 09:00, रोज़
 address: Sunaina Samriti Sewa Sansthan
-photo: ''
+photo: /uploads/suhani-fast-food.jpg
 description: Manchurian, Chilli Paneer, French Fry, Biryani, Momos, Burger, Roll, Pizza, Chicken lollipop, More
 verified: true
 featured: false
