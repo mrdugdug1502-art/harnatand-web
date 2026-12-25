@@ -28,9 +28,9 @@ media_libraries:
       transformations:
         raster_image:
           format: webp
-          quality: 82
-          width: 1600
-          height: 1600
+          quality: 80
+          width: 1200
+          height: 1200
 
 slug:
   encoding: ascii

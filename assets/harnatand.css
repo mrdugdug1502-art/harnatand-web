@@ -261,3 +261,14 @@ body { padding-bottom: 76px; }
 .x-tile--soon { opacity: .6; }
 .x-tile-soon { font-size: 11px; color: var(--x-vermilion, #D9442A); font-weight: 600; }
 .x-stats-src { text-align: center; font-size: 11px; opacity: .75; margin: 6px 0 0; }
+
+/* Shop cards with photo — same size for every card */
+.x-card--shop { padding-top: 0; overflow: hidden; }
+.x-card-media { display: block; margin: 0 -16px 10px; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #1F5B2E, #2f7a43); overflow: hidden; }
+.x-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.x-card--shop:hover .x-card-media img { transform: scale(1.04); }
+.x-card-ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff7e6; }
+.x-card-ph i { font-style: normal; font-size: 44px; width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.14); }
+.x-card-ph small { font-size: 12px; opacity: .85; letter-spacing: .02em; }
+.x-card--shop .x-corner { top: 10px; right: 10px; z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.x-card--shop h3 { padding-right: 0; }

@@ -2,10 +2,10 @@
   "name": "harnatand-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Harnatand.com — हरनाटांड़ ऑनलाइन (Eleventy + Sveltia CMS)",
+  "description": "Harnatand.com \u2014 \u0939\u0930\u0928\u093e\u091f\u093e\u0902\u0921\u093c \u0911\u0928\u0932\u093e\u0907\u0928 (Eleventy + Sveltia CMS)",
   "type": "module",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy && node scripts/shrink-images.mjs",
     "start": "eleventy --serve"
   },
   "engines": {
@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
-    "image-size": "^2.4.0"
+    "image-size": "^2.4.0",
+    "sharp": "^0.34.0"
   }
 }

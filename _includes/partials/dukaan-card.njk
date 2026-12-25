@@ -1,6 +1,11 @@
 {%- set dc = item.data -%}
-<article class="x-card{% if dc.featured %} x-card--featured{% endif %}" data-search>
+{%- set catIcon = {"मेडिकल":"💊","किराना":"🛒","मोबाइल":"📱","कपड़ा":"👕","कोचिंग":"📚","होटल/ढाबा":"🍽️","हार्डवेयर":"🔧","सैलून":"💇","क्लिनिक":"🩺"} -%}
+<article class="x-card x-card--shop{% if dc.featured %} x-card--featured{% endif %}" data-search>
   {% if dc.featured %}<span class="x-corner">⭐ Featured</span>{% elif dc.verified %}<span class="x-corner">✓ वेरिफाइड</span>{% endif %}
+  <a class="x-card-media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if dc.photo %}<img src="{{ dc.photo }}" alt="" loading="lazy" decoding="async" width="1200" height="750" />
+    {%- else %}<span class="x-card-ph"><i>{{ catIcon[dc.category] or "🏪" }}</i><small data-en="Photo coming soon">फोटो जल्द</small></span>{% endif %}
+  </a>
   <h3><a href="{{ item.url }}">{{ dc.name }}</a></h3>
   {% if dc.category %}<span class="x-tag">{{ dc.category }}</span>{% endif %}
   {% if dc.address %}<p class="x-meta">📍 {{ dc.address }}</p>{% endif %}
