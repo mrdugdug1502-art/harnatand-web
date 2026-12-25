@@ -63,6 +63,7 @@ sitemap_changefreq: daily
             <div class="x-stat"><b{% if st.value_en and st.value_en != st.value %} data-en="{{ st.value_en }}"{% endif %}>{{ st.value }}</b><span{% if st.label_en %} data-en="{{ st.label_en }}"{% endif %}>{{ st.label }}</span></div>
             {%- endfor %}
           </div>
+          <p class="x-stats-src" data-en="Sources: Census 2011, LGD panchayat directory, Forest Dept (VTR)">स्रोत: जनगणना 2011, LGD पंचायत सूची, वन विभाग (VTR)</p>
         </div>
 
         <section class="x-sec" id="categories" data-nav="श्रेणियाँ" data-nav-en="Categories">
@@ -70,10 +71,12 @@ sitemap_changefreq: daily
             <div class="x-h"><div><h2 data-en="What are you looking for?">क्या ढूँढ रहे हैं?</h2><p>Choose a category</p></div></div>
             <div class="x-tiles">
               <a class="x-tile" href="#doctors"><i>🩺</i><span data-en="Doctors &amp; Hospitals">डॉक्टर व अस्पताल</span></a>
-              <a class="x-tile" href="#shops"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span></a>
-              <a class="x-tile" href="#shops"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span></a>
+              {%- set nMed = collections.dukaan | selectattr("data.category", "equalto", "मेडिकल") | list | length %}
+              {%- if nMed %}<a class="x-tile" href="#shops"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span></a>{% else %}<a class="x-tile x-tile--soon" href="#join"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></a>{% endif %}
+              {%- set nKir = collections.dukaan | selectattr("data.category", "equalto", "किराना") | list | length %}
+              {%- if nKir %}<a class="x-tile" href="#shops"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span></a>{% else %}<a class="x-tile x-tile--soon" href="#join"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></a>{% endif %}
               <a class="x-tile" href="#schools"><i>📚</i><span data-en="Schools &amp; Coaching">स्कूल व कोचिंग</span></a>
-              <a class="x-tile" href="#numbers"><i>🏛️</i><span data-en="Govt Services">सरकारी सेवाएँ</span></a>
+              <div class="x-tile x-tile--soon" aria-disabled="true"><i>🏛️</i><span data-en="Govt Services">सरकारी सेवाएँ</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></div>
               <a class="x-tile" href="#numbers"><i>🚑</i><span data-en="Emergency">इमरजेंसी</span></a>
               <a class="x-tile" href="#vtr"><i>🐅</i><span data-en="Visit VTR">VTR घूमें</span></a>
               <a class="x-tile" href="#tharu"><i>🎉</i><span data-en="Tharu Culture">थारू संस्कृति</span></a>
@@ -93,36 +96,36 @@ sitemap_changefreq: daily
                 <h3>Kaji Health Care</h3>
                 <p class="x-meta">📍 Chhatraul</p>
                 <p class="x-meta">Ultrasound · Digital X-ray · Blood test</p>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917488119880">📞 Call</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917488119880">📞 74881 19880</a></div>
               </article>
               <article class="x-card" data-search>
                 <h3><a href="/dukaan/sharda-hospital/">शारदा हॉस्पिटल</a></h3>
                 <p class="x-meta">👨‍⚕️ डॉ. उमेश कुमार गुप्ता · MD Physician</p>
                 <p class="x-meta" data-en="Chest &amp; diabetes">छाती रोग · डायबिटीज</p>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+918102820342">📞 Call</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+918102820342">📞 81028 20342</a></div>
               </article>
               <article class="x-card" data-search>
                 <h3>Family Health Care Center</h3>
                 <p class="x-meta">📍 Ghuskpur Road</p>
                 <p class="x-meta" data-en="🕘 9 am to 7 pm">🕘 सुबह 9 से शाम 7</p>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919330951594">📞 Call</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919330951594">📞 93309 51594</a></div>
               </article>
               <article class="x-card" data-search>
                 <span class="x-corner" data-en="Govt">सरकारी</span>
                 <h3 data-en="Government Hospital (CHC) Harnatand">सरकारी अस्पताल (CHC) हरनाटांड़</h3>
                 <p class="x-meta" data-en="📍 Harnatand">📍 हरनाटांड़</p>
                 <span class="x-tag x-tag--green" data-en="PMJAY / Ayushman">PMJAY / आयुष्मान</span>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919470003205">📞 Call 9470003205</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919470003205">📞 94700 03205</a></div>
               </article>
               <article class="x-card" data-search>
                 <h3>Janta Medical Hall</h3>
                 <p class="x-meta" data-en="🕘 6 am to 10 pm">🕘 सुबह 6 से रात 10</p>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919931811220">📞 Call</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+919931811220">📞 99318 11220</a></div>
               </article>
               <article class="x-card" data-search>
                 <h3>Thyrocare Blood Test</h3>
                 <p class="x-meta">📍 Laukariya</p>
-                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917462959272">📞 Call</a></div>
+                <div class="x-acts"><a class="x-b x-b--green" href="tel:+917462959272">📞 74629 59272</a></div>
               </article>
             </div>
             <p class="x-soon" data-en="⏳ Coming soon: book OPD tokens online">⏳ जल्द आ रहा है: OPD टोकन ऑनलाइन बुक करें</p>

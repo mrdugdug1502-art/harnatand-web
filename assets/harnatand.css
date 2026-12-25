@@ -257,3 +257,7 @@ body { padding-bottom: 76px; }
 .x-shop .x-meta { margin: 0; font: var(--type-body); color: var(--text-secondary); }
 .x-shop .x-desc { font: var(--weight-regular) var(--size-prose)/1.6 var(--x-font); }
 .x-shop .x-desc p { margin: 0 0 10px; }
+
+.x-tile--soon { opacity: .6; }
+.x-tile-soon { font-size: 11px; color: var(--x-vermilion, #D9442A); font-weight: 600; }
+.x-stats-src { text-align: center; font-size: 11px; opacity: .75; margin: 6px 0 0; }

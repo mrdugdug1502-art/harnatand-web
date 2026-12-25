@@ -7,7 +7,7 @@
   {% if dc.timing %}<p class="x-meta">🕘 {{ dc.timing }}</p>{% endif %}
   {% if dc.description %}<p class="x-meta">{{ dc.description }}</p>{% endif %}
   <div class="x-acts">
-    {% if dc.phone %}<a class="x-b x-b--green" href="tel:{{ dc.phone | telIN }}">📞 Call</a>{% endif %}
+    {% if dc.phone %}<a class="x-b x-b--green" href="tel:{{ dc.phone | telIN }}">📞 {{ dc.phone.slice(0,5) }} {{ dc.phone.slice(5) }}</a>{% endif %}
     {% if dc.whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ dc.whatsapp | waIN }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
   </div>
 </article>
