@@ -71,10 +71,9 @@ sitemap_changefreq: daily
             <div class="x-h"><div><h2 data-en="What are you looking for?">क्या ढूँढ रहे हैं?</h2><p>Choose a category</p></div></div>
             <div class="x-tiles">
               <a class="x-tile" href="#doctors"><i>🩺</i><span data-en="Doctors &amp; Hospitals">डॉक्टर व अस्पताल</span></a>
-              {%- set nMed = collections.dukaan | selectattr("data.category", "equalto", "मेडिकल") | list | length %}
+              {%- set nMed = 0 %}{%- set nKir = 0 %}{%- for d in collections.dukaan %}{% if d.data.category == "मेडिकल" %}{% set nMed = nMed + 1 %}{% elif d.data.category == "किराना" %}{% set nKir = nKir + 1 %}{% endif %}{% endfor %}
               {%- if nMed %}<a class="x-tile" href="#shops"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span></a>{% else %}<a class="x-tile x-tile--soon" href="#join"><i>💊</i><span data-en="Medical Stores">मेडिकल स्टोर</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></a>{% endif %}
-              {%- set nKir = collections.dukaan | selectattr("data.category", "equalto", "किराना") | list | length %}
-              {%- if nKir %}<a class="x-tile" href="#shops"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span></a>{% else %}<a class="x-tile x-tile--soon" href="#join"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></a>{% endif %}
+                            {%- if nKir %}<a class="x-tile" href="#shops"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span></a>{% else %}<a class="x-tile x-tile--soon" href="#join"><i>🛒</i><span data-en="Grocery &amp; Marts">किराना व मार्ट</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></a>{% endif %}
               <a class="x-tile" href="#schools"><i>📚</i><span data-en="Schools &amp; Coaching">स्कूल व कोचिंग</span></a>
               <div class="x-tile x-tile--soon" aria-disabled="true"><i>🏛️</i><span data-en="Govt Services">सरकारी सेवाएँ</span><small class="x-tile-soon" data-en="Coming soon">जल्द आ रहा है</small></div>
               <a class="x-tile" href="#numbers"><i>🚑</i><span data-en="Emergency">इमरजेंसी</span></a>
