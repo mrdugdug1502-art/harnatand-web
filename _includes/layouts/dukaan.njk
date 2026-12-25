@@ -2,14 +2,6 @@
 layout: layouts/page.njk
 sitemap_priority: "0.7"
 sitemap_changefreq: monthly
-eleventyComputed:
-  title: "{{ name }}{% if category %} — {{ category }}{% endif %}, हरनाटांड़ | फोन नंबर, समय, पता"
-  meta_description: "{{ description or (name + ', ' + (address or 'हरनाटांड़')) }} — फोन, WhatsApp, समय और पता। Harnatand Online."
-  ogimage: "{{ photo }}"
-  crumbs:
-    - name: "दुकानें"
-      url: "/dukaan/"
-    - name: "{{ name }}"
 ---
 {%- set canon = site.url + page.url -%}
 {%- set ldBiz = {
