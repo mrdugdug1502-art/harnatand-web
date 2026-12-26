@@ -7,6 +7,8 @@ phone: '9771237371'
 timing: 24 घंटे (Google Maps के अनुसार)
 address: हरनाटांड़ बाज़ार, बगहा-2
 photo: /uploads/sunaina-smriti-sewa-sansthan.jpg
+photo2: /uploads/sunaina-smriti-sewa-sansthan-3.jpg
+photo3: /uploads/sunaina-smriti-sewa-sansthan-2.jpg
 description: हरनाटांड़ का सबसे पुराना और भरोसेमंद अस्पताल। सर्जरी, हड्डी रोग (ऑर्थोपेडिक्स), लेप्रोस्कोपिक सर्जरी और सामान्य इलाज।
 verified: true
 featured: true
