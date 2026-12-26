@@ -130,7 +130,9 @@ collections:
       - { name: whatsapp, label: "WhatsApp नंबर (10 अंक)", widget: string, required: false }
       - { name: timing, label: "खुलने का समय", widget: string, required: false }
       - { name: address, label: "पता / लैंडमार्क", widget: string, required: false }
-      - { name: photo, label: "दुकान की फोटो", widget: image, required: false }
+      - { name: photo, label: "फोटो 1: बोर्ड / दुकान या डॉक्टर का नाम", widget: image, required: false }
+      - { name: photo2, label: "फोटो 2: बाहर से (दुकान/अस्पताल कैसा दिखता है)", widget: image, required: false }
+      - { name: photo3, label: "फोटो 3: अंदर का (क्या-क्या है)", widget: image, required: false }
       - { name: description, label: "क्या मिलता है / विवरण", widget: text, required: false }
       - { name: verified, label: "वेरिफाइड?", widget: boolean, default: false }
       - { name: featured, label: "फीचर्ड (सबसे ऊपर)?", widget: boolean, default: false }

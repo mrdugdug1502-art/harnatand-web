@@ -27,7 +27,7 @@ sitemap_changefreq: monthly
 {{ ldCrumb | jsonld | safe }}
 </script>
 <article class="x-shop{% if featured %} x-shop--featured{% endif %}">
-  {% if photo %}<img class="x-shop-photo" src="{{ photo }}" alt="{{ name }}" />{% endif %}
+  {% if photo or photo2 or photo3 %}<div class="x-shop-media">{% set slidePics = [photo, photo2, photo3] %}{% set slideAlt = name %}{% set slideLazy = false %}{% include "partials/slides.njk" %}</div>{% endif %}
   <div style="display:flex;flex-wrap:wrap;gap:8px">
     {% if category %}<span class="x-tag">{{ category }}</span>{% endif %}
     {% if verified %}<span class="x-tag x-tag--green">✓ वेरिफाइड</span>{% endif %}

@@ -1,0 +1,11 @@
+{#- usage: set slidePics = [photo, photo2, photo3]; set slideAlt; set slideLazy -#}
+{%- set pics = [] -%}
+{%- for p in slidePics %}{% if p %}{% set pics = (pics.push(p), pics) %}{% endif %}{% endfor -%}
+{%- if pics.length -%}
+<div class="x-slides" data-slides="{{ pics.length }}">
+  <div class="x-slides-track">
+    {%- for p in pics %}<img src="{{ p }}" alt="{{ slideAlt }}{% if pics.length > 1 %} — फोटो {{ loop.index }}{% endif %}" {% if slideLazy or not loop.first %}loading="lazy" {% endif %}decoding="async" width="1200" height="750" />{% endfor -%}
+  </div>
+  {%- if pics.length > 1 %}<div class="x-slides-dots" aria-hidden="true">{% for p in pics %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>{% endif %}
+</div>
+{%- endif -%}

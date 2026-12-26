@@ -272,3 +272,12 @@ body { padding-bottom: 76px; }
 .x-card-ph small { font-size: 12px; opacity: .85; letter-spacing: .02em; }
 .x-card--shop .x-corner { top: 10px; right: 10px; z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .x-card--shop h3 { padding-right: 0; }
+
+/* photo slider (photo, photo2, photo3) */
+.x-slides { position: relative; overflow: hidden; width: 100%; height: 100%; }
+.x-slides-track { display: flex; height: 100%; transition: transform .6s ease; }
+.x-slides-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; }
+.x-slides-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.x-slides-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 2px rgba(0,0,0,.5); transition: all .3s; }
+.x-slides-dots i.on { background: #fff; width: 18px; border-radius: 4px; }
+.x-shop-media { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; }
