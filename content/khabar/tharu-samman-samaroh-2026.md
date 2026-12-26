@@ -3,7 +3,7 @@ title: "हरनाटांड़: थरुहट के 132 छात्र-
 seo_title: "हरनाटांड़ SS हाईस्कूल में थरुहट के 132 प्रतिभाओं का सम्मान, बिहार पुलिस-NEET-BPSC | Harnatand News"
 short_title: "थरुहट की 132 प्रतिभाएं सम्मानित"
 slug: tharu-samman-samaroh-2026
-date: Fri 2026-12-25 6:00 PM IST (UTC+05:30)
+date: 2026-12-25T18:00:00+05:30
 category: कार्यक्रम
 image: ""
 image_alt: ""

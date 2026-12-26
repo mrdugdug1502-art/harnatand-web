@@ -3,7 +3,7 @@ title: "हरनाटांड़ और वाल्मीकिनगर क
 seo_title: "हरनाटांड़-वाल्मीकिनगर बनेंगे नगर पंचायत? कवायद तेज | Harnatand News"
 short_title: "हरनाटांड़ नगर पंचायत की कवायद"
 slug: harnatand-valmikinagar-nagar-panchayat
-date: Thu 2026-12-24 9:26 PM IST (UTC+05:30)
+date: 2026-12-24T21:26:00+05:30
 category: प्रशासन
 image: ""
 image_alt: ""
