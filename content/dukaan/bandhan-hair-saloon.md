@@ -1,5 +1,5 @@
 ---
-name: Bandhan Hair & Saloon
+name: Bandhan Hair Cut & Saloon (बंधन हेयर कट एंड सैलून)
 slug: bandhan-hair-saloon
 category: सैलून
 owner: बंधन ठाकुर
