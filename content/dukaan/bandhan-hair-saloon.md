@@ -6,6 +6,7 @@ owner: बंधन ठाकुर
 phone: '7250781648'
 whatsapp: '7250781648'
 address: बनकटवा रोड, हरनाटांड़
+photo: /uploads/bandhan-hair-saloon.jpg
 description: बाल कटिंग, दाढ़ी और हेयर स्टाइल। होम डिलीवरी/होम सर्विस नहीं।
 verified: false
 featured: false
