@@ -7,6 +7,7 @@ phone: '9990500007'
 address: मेन रोड, गर्ल्स हाई स्कूल के नज़दीक, हरनाटांड़
 photo: /uploads/krishna-hospital.jpg
 photo2: /uploads/krishna-hospital-2.jpg
+photo3: /uploads/krishna-hospital-3.jpg
 description: नवजात शिशु एवं बाल रोग विशेषज्ञ (डॉ. के. एम. प्रसाद) और जनरल व लेप्रोस्कोपिक सर्जन (डॉ. विनीता कुमारी) — एक ही जगह।
 verified: true
 featured: true
