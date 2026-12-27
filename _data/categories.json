@@ -20,6 +20,7 @@
     { "name": "सैलून", "en": "Salon" },
     { "name": "क्लिनिक", "en": "Clinic" },
     { "name": "CSC/ऑनलाइन सेवा", "en": "CSC / Online Services" },
+    { "name": "पैथोलॉजी लैब", "en": "Pathology Lab" },
     { "name": "अन्य", "en": "Other" }
   ]
 }
