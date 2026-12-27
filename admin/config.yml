@@ -124,7 +124,7 @@ collections:
       - name: category
         label: "कैटेगरी"
         widget: select
-        options: ["मेडिकल", "किराना", "मोबाइल", "कपड़ा", "कोचिंग", "होटल/ढाबा", "हार्डवेयर", "सैलून", "क्लिनिक", "अन्य"]
+        options: ["मेडिकल", "किराना", "मोबाइल", "कपड़ा", "कोचिंग", "होटल/ढाबा", "हार्डवेयर", "सैलून", "क्लिनिक", "CSC/ऑनलाइन सेवा", "अन्य"]
       - { name: owner, label: "मालिक का नाम", widget: string, required: false }
       - { name: phone, label: "फोन नंबर (10 अंक)", widget: string, required: false }
       - { name: whatsapp, label: "WhatsApp नंबर (10 अंक)", widget: string, required: false }

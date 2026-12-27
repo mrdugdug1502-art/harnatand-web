@@ -1,5 +1,5 @@
 {%- set dc = item.data -%}
-{%- set catIcon = {"मेडिकल":"💊","किराना":"🛒","मोबाइल":"📱","कपड़ा":"👕","कोचिंग":"📚","होटल/ढाबा":"🍽️","हार्डवेयर":"🔧","सैलून":"💇","क्लिनिक":"🩺"} -%}
+{%- set catIcon = {"मेडिकल":"💊","किराना":"🛒","मोबाइल":"📱","कपड़ा":"👕","कोचिंग":"📚","होटल/ढाबा":"🍽️","हार्डवेयर":"🔧","सैलून":"💇","क्लिनिक":"🩺","CSC/ऑनलाइन सेवा":"🖥️"} -%}
 <article class="x-card x-card--shop{% if dc.featured %} x-card--featured{% endif %}" data-search>
   {% if dc.featured %}<span class="x-corner">⭐ Featured</span>{% elif dc.verified %}<span class="x-corner">✓ वेरिफाइड</span>{% endif %}
   <a class="x-card-media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">

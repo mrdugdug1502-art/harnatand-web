@@ -19,6 +19,7 @@
     { "name": "हार्डवेयर", "en": "Hardware" },
     { "name": "सैलून", "en": "Salon" },
     { "name": "क्लिनिक", "en": "Clinic" },
+    { "name": "CSC/ऑनलाइन सेवा", "en": "CSC / Online Services" },
     { "name": "अन्य", "en": "Other" }
   ]
 }
