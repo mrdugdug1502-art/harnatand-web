@@ -43,5 +43,22 @@ sitemap_changefreq: monthly
     {% if phone %}<a class="x-b x-b--green" href="tel:{{ phone | telIN }}">📞 Call {{ phone }}</a>{% endif %}
     {% if whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ whatsapp | waIN }}?text={{ ('Namaste, Harnatand.com par aapki dukaan dekhi — ' + name) | urlenc }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
   </div>
+  {% if statusCard %}<div class="x-status" style="margin-top:14px;padding:14px;border:2px dashed var(--x-forest);border-radius:14px;background:#fdf6e7">
+    <p style="margin:0 0 10px;font-weight:700;color:var(--x-forest)">📲 दुकानदार भाई — अपने WhatsApp Status पर लगाइए</p>
+    <a href="{{ statusCard }}" target="_blank" rel="noopener"><img src="{{ statusCard }}" alt="{{ name }} — WhatsApp Status फोटो" loading="lazy" style="width:140px;border-radius:10px;display:block;margin-bottom:10px"></a>
+    <div class="x-cta-row">
+      <button type="button" class="x-b x-b--wa" data-status-share="{{ statusCard }}" data-status-name="{{ slug }}" style="border:0;cursor:pointer">📤 Status पर शेयर करें</button>
+      <a class="x-b x-b--green" href="{{ statusCard }}" download="{{ slug }}-harnatand-status.jpg">⬇️ फोटो डाउनलोड</a>
+    </div>
+  </div>
+  <script>
+  document.querySelectorAll('[data-status-share]').forEach(function(b){b.addEventListener('click',async function(){
+    var u=b.dataset.statusShare;
+    try{var r=await fetch(u);var bl=await r.blob();var f=new File([bl],b.dataset.statusName+'-harnatand.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'हमारी दुकान अब Harnatand.com पर — '+location.href});return;}
+    }catch(e){if(e&&e.name==='AbortError')return;}
+    window.open(u,'_blank');
+  });});
+  </script>{% endif %}
 </article>
 <p style="margin-top:20px"><a class="x-b x-b--ghost" href="/dukaan/" style="background:var(--x-forest)">← सभी दुकानें</a></p>
