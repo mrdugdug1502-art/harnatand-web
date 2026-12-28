@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Harnatand — Review & Report Panel</title>
+<link rel="icon" href="/assets/img/favicon-64.jpg">
+<style>
+body{font-family:system-ui,sans-serif;background:#fdf6e7;margin:0;color:#222}
+header{background:#1F5B2E;color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center}
+header img{width:44px;height:44px;border-radius:50%}
+main{max-width:760px;margin:auto;padding:16px}
+.c{background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+button{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;margin:4px 4px 0 0}
+.ok{background:#1F5B2E;color:#fff}.del{background:#D9442A;color:#fff}.tab{background:#F5B028}
+input{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;box-sizing:border-box}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+</style></head><body>
+<header><img src="/assets/img/logo-badge-88.jpg" alt=""><b>Review & Report Panel</b></header>
+<main>
+<div id="login" class="c"><p>Admin key डालें (Cloudflare में रखा ADMIN_KEY):</p><input id="k" type="password" autocomplete="current-password"><button class="ok" onclick="save()">खोलें</button></div>
+<div id="app" style="display:none">
+  <button class="tab" onclick="load('pending')">⏳ नए रिव्यू</button>
+  <button class="tab" onclick="load('ok')">✅ लाइव रिव्यू</button>
+  <button class="tab" onclick="stats()">📊 दुकान रिपोर्ट</button>
+  <button onclick="localStorage.removeItem('hk');location.reload()">Logout</button>
+  <div id="out"></div>
+</div>
+</main>
+<script>
+var K=localStorage.getItem('hk');
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function save(){K=document.getElementById('k').value;localStorage.setItem('hk',K);start()}
+function api(p,o){o=o||{};o.headers={'x-admin-key':K,'content-type':'application/json'};return fetch(p,o).then(function(r){if(r.status==401){localStorage.removeItem('hk');alert('Key गलत है');location.reload()}return r.json()})}
+function start(){if(!K)return;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';load('pending')}
+function load(st){api('/api/admin/reviews?status='+st).then(function(j){var o=document.getElementById('out');
+ if(!j.reviews.length){o.innerHTML='<div class="c">कोई रिव्यू नहीं</div>';return}
+ o.innerHTML=j.reviews.map(function(r){return '<div class="c"><b>'+esc(r.slug)+'</b> · '+'★'.repeat(r.stars)+'<br><b>'+esc(r.name)+'</b>: '+esc(r.body)+'<br><small>'+esc(r.created)+'</small><br>'+(st=='pending'?'<button class="ok" onclick="act('+r.id+',\'ok\',\''+st+'\')">Approve</button>':'')+'<button class="del" onclick="act('+r.id+',\'delete\',\''+st+'\')">Delete</button></div>'}).join('')})}
+function act(id,d,st){if(d=='delete'&&!confirm('Delete करें?'))return;api('/api/admin/review',{method:'POST',body:JSON.stringify({id:id,do:d})}).then(function(){load(st)})}
+var L={view:'देखा',call:'कॉल',wa:'WhatsApp',map:'Map',route:'रास्ता',share:'Status शेयर'};
+function stats(m){api('/api/admin/stats'+(m?'?m='+m:'')).then(function(j){var by={};j.rows.forEach(function(r){(by[r.slug]=by[r.slug]||{})[r.action]=r.n});
+ var cols=Object.keys(L);var h='<div class="c"><b>महीना: '+j.month+'</b> <input type="month" value="'+j.month+'" onchange="stats(this.value)" style="width:auto"><table><tr><th>दुकान</th>'+cols.map(function(c){return '<th>'+L[c]+'</th>'}).join('')+'</tr>';
+ Object.keys(by).forEach(function(s){h+='<tr><td>'+esc(s)+'</td>'+cols.map(function(c){return '<td>'+(by[s][c]||0)+'</td>'}).join('')+'</tr>'});
+ document.getElementById('out').innerHTML=h+'</table></div>'})}
+start();
+</script></body></html>

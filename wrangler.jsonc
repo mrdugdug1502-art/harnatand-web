@@ -2,6 +2,9 @@
   "name": "harnatand-web",
   "compatibility_date": "2026-12-01",
   "main": "src/worker.js",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "harnatand-db", "database_id": "a5be3a10-617c-4f18-9b82-c583fbd766e1" }
+  ],
   "assets": {
     "directory": "./_site",
     "binding": "ASSETS",
