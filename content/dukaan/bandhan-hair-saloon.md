@@ -10,6 +10,7 @@ photo: /uploads/bandhan-hair-saloon.jpg
 description: बाल कटिंग, दाढ़ी और हेयर स्टाइल। होम डिलीवरी/होम सर्विस नहीं।
 verified: false
 featured: false
+map: "27.307563,84.013597"
 draft: false
 ---
 हरनाटांड़ में बनकटवा रोड पर हेयर कटिंग और सैलून।

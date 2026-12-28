@@ -11,6 +11,7 @@ photo3: /uploads/krishna-hospital-3.jpg
 description: नवजात शिशु एवं बाल रोग विशेषज्ञ (डॉ. के. एम. प्रसाद) और जनरल व लेप्रोस्कोपिक सर्जन (डॉ. विनीता कुमारी) — एक ही जगह।
 verified: true
 featured: true
+map: "27.2971189,84.0197836"
 draft: false
 ---
 **यहाँ के डॉक्टर (बोर्ड के अनुसार):**

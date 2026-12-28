@@ -10,6 +10,7 @@ photo: /uploads/sharda-hospital.jpg
 description: डॉ. उमेश कुमार गुप्ता — MD फिजीशियन, छाती रोग (CPMC) और डायबिटीज (FDM, CCBDM) के डॉक्टर। हरनाटांड़ में जुलाई 2019 से।
 verified: true
 featured: false
+map: "27.3021754,84.0180492"
 draft: false
 ---
 **डॉ. उमेश कुमार गुप्ता** (Reg. No. 11566)

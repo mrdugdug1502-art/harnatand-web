@@ -14,5 +14,7 @@
   <div class="x-acts">
     {% if dc.phone %}<a class="x-b x-b--green" href="tel:{{ dc.phone | telIN }}">📞 {{ dc.phone.slice(0,5) }} {{ dc.phone.slice(5) }}</a>{% endif %}
     {% if dc.whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ dc.whatsapp | waIN }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
+    {% if dc.map %}<a class="x-b x-b--green" href="https://www.google.com/maps/dir/?api=1&destination={{ dc.map | urlencode }}" target="_blank" rel="noopener">🧭 रास्ता</a>{% endif %}
   </div>
+  <a class="x-b x-b--more" href="{{ item.url }}" style="display:block;text-align:center;margin-top:8px;background:var(--x-marigold,#F5B028);color:#1F5B2E;font-weight:700" data-en="Full details →">पूरी जानकारी देखें →</a>
 </article>
