@@ -4,15 +4,19 @@ slug: sharda-hospital
 category: क्लिनिक
 owner: डॉ. उमेश कुमार गुप्ता (MBBS, MD फिजीशियन)
 phone: '8102820342'
+whatsapp: ''
 timing: समय के लिए कॉल करें
+map: 27.3021754,84.0180492
 address: हरनाटांड़ (ए यूनिट ऑफ शारदा फाउंडेशन) — आद्या अल्ट्रासाउंड सेंटर वाली बिल्डिंग
-photo: /uploads/sharda-hospital.jpg
+photo: /uploads/Screenshot 2026-12-29 at 7.46.51 PM.webp
+photo2: /uploads/sharda-hospital.jpg
+photo3: /uploads/IMG_4143.webp
 description: डॉ. उमेश कुमार गुप्ता — MD फिजीशियन, छाती रोग (CPMC) और डायबिटीज (FDM, CCBDM) के डॉक्टर। हरनाटांड़ में जुलाई 2019 से।
 verified: true
 featured: false
-map: "27.3021754,84.0180492"
 draft: false
 ---
+
 **डॉ. उमेश कुमार गुप्ता** (Reg. No. 11566)
 
 - एम.बी.बी.एस., एम.डी. फिजीशियन
