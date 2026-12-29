@@ -13,7 +13,7 @@ seo_title: 'नगर पंचायत की खबर: वाल्मीक
 short_title: ''
 date_label: ''
 badge: ज़रूरी
-source_name: '[https://www.prabhatkhabar.com/state/bihar/bettiah/valmiki-nagar-harnatand-nagar-panchayat-status](https://www.prabhatkhabar.com/state/bihar/bettiah/valmiki-nagar-harnatand-nagar-panchayat-status)'
+source_name: '[https://www.prabhatkhabar.com'
 source_url: ''
 featured: false
 faq: []
