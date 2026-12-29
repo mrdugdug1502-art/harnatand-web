@@ -1,15 +1,22 @@
 ---
 name: चेरी सुपरमार्ट (Cherry Mart)
-slug: cherry-mart
+slug: cherry-supermart
 category: किराना
+owner: ''
+phone: ''
+whatsapp: ''
 timing: सुबह 8:30 – रात 8:30, रोज़
+map: 27.3007135,84.0186481
 address: हरनाटांड़ बाज़ार (Google Maps पर "Cherry Supermart & Restaurant")
+photo: /uploads/cherry mart1
+photo2: /uploads/IMG_4205.webp
+photo3: /uploads/IMG_4204.webp
 description: किराना, रोज़मर्रा का घरेलू सामान — सब एक ही जगह। सुपरमार्ट के साथ रेस्टोरेंट भी।
 verified: false
 featured: false
-map: "27.3007135,84.0186481"
 draft: false
 ---
+
 हरनाटांड़ का सुपरमार्ट, जहाँ किराना और घर की ज़रूरत का सामान एक ही छत के नीचे मिलता है।
 
 [📍 Google Maps पर रास्ता देखें](https://www.google.com/maps/search/?api=1&query=27.3007135%2C84.0186481)
