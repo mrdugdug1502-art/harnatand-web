@@ -268,7 +268,7 @@ sitemap_changefreq: daily
 
         <section class="x-sec" id="jodein" data-nav="दुकान जोड़ें" data-nav-en="Add Shop">
           <div class="x-wrap">
-            <div class="x-h"><div><h2 data-en="Add your shop for free">अपनी दुकान फ्री जोड़ें</h2><p data-en="Just 1 minute — fill in 5 essentials, the rest can come later.">सिर्फ 1 मिनट — 5 ज़रूरी जानकारी भरें, बाकी बाद में भी।</p></div></div>
+            <div class="x-h"><div><h2 data-en="Add your shop for free">अपनी दुकान फ्री जोड़ें</h2><p data-en="Fill the form, press the button — the details reach us on WhatsApp. Then send 3 shop photos in the same chat.">फॉर्म भरें, बटन दबाएँ — जानकारी WhatsApp पर हमें पहुँच जाएगी। फिर उसी चैट में दुकान की 3 फोटो भेजें।</p></div></div>
 
             <div class="x-form-card" id="jf-card">
               <div class="x-fgrid" id="jf" role="group" aria-label="दुकान की जानकारी" data-en-aria="Shop details">
@@ -311,18 +311,37 @@ sitemap_changefreq: daily
                   <input class="x-in" id="jf-place" type="text" placeholder="जैसे: छतरौल रोड, CHC के पास" data-en-ph="e.g. Chhatraul Road, near CHC" required aria-describedby="jf-place-err" />
                   <p class="x-err" id="jf-place-err" hidden data-en="Please write the village/mohalla and a landmark.">कृपया गाँव/मोहल्ला और लैंडमार्क लिखें।</p>
                 </div>
+                <div class="x-f x-f--full">
+                  <label for="jf-items"><span data-en="What work / goods / services do you offer">आप क्या काम / सामान / सेवा देते हैं</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-items" type="text" placeholder="जैसे: मोबाइल रिपेयर, रिचार्ज, कवर" data-en-ph="e.g. mobile repair, recharge, covers" required aria-describedby="jf-items-err" />
+                  <p class="x-err" id="jf-items-err" hidden data-en="Please write what you offer.">कृपया लिखें आप क्या काम/सामान देते हैं।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-open"><span data-en="Opening time">खुलने का समय</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-open" type="text" placeholder="सुबह 8 बजे" data-en-ph="8 am" required aria-describedby="jf-open-err" />
+                  <p class="x-err" id="jf-open-err" hidden data-en="Please write the opening time.">कृपया खुलने का समय लिखें।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-close"><span data-en="Closing time">बंद होने का समय</span> <span class="x-req" aria-hidden="true">*</span></label>
+                  <input class="x-in" id="jf-close" type="text" placeholder="रात 9 बजे" data-en-ph="9 pm" required aria-describedby="jf-close-err" />
+                  <p class="x-err" id="jf-close-err" hidden data-en="Please write the closing time.">कृपया बंद होने का समय लिखें।</p>
+                </div>
+                <div class="x-f">
+                  <label for="jf-off" data-en="Weekly off day">साप्ताहिक छुट्टी</label>
+                  <input class="x-in" id="jf-off" type="text" placeholder="जैसे: रविवार / कोई नहीं" data-en-ph="e.g. Sunday / none" />
+                </div>
               </div>
 
               <details class="x-more">
                 <summary data-en="More details (optional)">और जानकारी (वैकल्पिक)</summary>
                 <div class="x-fgrid">
                   <div class="x-f">
-                    <label for="jf-time" data-en="Opening hours">खुलने का समय</label>
-                    <input class="x-in" id="jf-time" type="text" placeholder="सुबह 8 से रात 9, रविवार बंद" data-en-ph="8 am to 9 pm, closed Sunday" />
+                    <label for="jf-wa2" data-en="Different WhatsApp number (if any)">अलग WhatsApp नंबर (अगर हो)</label>
+                    <input class="x-in" id="jf-wa2" type="tel" inputmode="numeric" maxlength="14" />
                   </div>
                   <div class="x-f">
-                    <label for="jf-items" data-en="What do you sell / offer">क्या मिलता है</label>
-                    <input class="x-in" id="jf-items" type="text" />
+                    <span class="x-flabel" id="jf-pay-l" data-en="Payment">पेमेंट</span>
+                    <input class="x-in" id="jf-pay" type="text" placeholder="कैश, UPI" data-en-ph="Cash, UPI" aria-labelledby="jf-pay-l" />
                   </div>
                   <div class="x-f">
                     <label for="jf-offer" data-en="Offer">ऑफर</label>
@@ -330,7 +349,7 @@ sitemap_changefreq: daily
                   </div>
                   <div class="x-f">
                     <span class="x-flabel" data-en="Shop photo">दुकान की फोटो</span>
-                    <p class="x-hint" data-en="📷 Send the photo along when WhatsApp opens">📷 WhatsApp खुलने पर फोटो साथ में भेजें</p>
+                    <p class="x-hint" data-en="📷 When WhatsApp opens, send 3 photos: shop front with board, inside, your goods/work">📷 WhatsApp खुलने पर 3 फोटो भेजें: बोर्ड के साथ दुकान का सामने, अंदर का, और आपका सामान/काम</p>
                   </div>
                   <div class="x-f">
                     <span class="x-flabel" data-en="Location on map">मैप पर लोकेशन</span>
@@ -360,7 +379,7 @@ sitemap_changefreq: daily
 
             <div class="x-done" id="jf-done" hidden tabindex="-1" aria-live="polite">
               <b aria-hidden="true">✅</b>
-              <p data-en="Thank you! Press Send on WhatsApp — your shop will be added within 24 hours.">धन्यवाद! WhatsApp पर Send दबाएँ, 24 घंटे में आपकी दुकान जुड़ जाएगी।</p>
+              <p data-en="Thank you! Press Send on WhatsApp, then send 3 shop photos in the same chat. Your shop will be added within 24 hours.">धन्यवाद! WhatsApp पर Send दबाएँ, फिर उसी चैट में दुकान की 3 फोटो भेजें। 24 घंटे में आपकी दुकान जुड़ जाएगी।</p>
               <div class="x-cta-row">
                 <a class="x-b x-b--wa" id="jf-again" href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener" data-en="💬 Open WhatsApp again">💬 WhatsApp फिर से खोलें</a>
                 <button type="button" class="x-b x-b--ghost" id="jf-back" data-en="✏️ Edit details">✏️ जानकारी बदलें</button>
@@ -466,6 +485,9 @@ sitemap_changefreq: daily
           { id: "jf-cat", ok: function (el) { return el.value !== ""; } },
           { id: "jf-mob", ok: function (el) { return /^\d{10}$/.test(cleanMobile(el.value)); } },
           { id: "jf-place", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-items", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-open", ok: function (el) { return el.value.trim().length > 0; } },
+          { id: "jf-close", ok: function (el) { return el.value.trim().length > 0; } },
           { id: "jf-ok", ok: function (el) { return el.checked; } }
         ];
         function check(r) {
@@ -509,12 +531,15 @@ sitemap_changefreq: daily
             "मोबाइल: " + cleanMobile($("jf-mob").value) + " (WhatsApp: " + ($("jf-wa").checked ? "हाँ" : "नहीं") + ")",
             "जगह: " + v("jf-place")
           ];
-          if (v("jf-time")) lines.push("समय: " + v("jf-time"));
-          if (v("jf-items")) lines.push("मिलता है: " + v("jf-items"));
+          lines.push("काम/सामान: " + v("jf-items"));
+          lines.push("समय: " + v("jf-open") + " से " + v("jf-close"));
+          lines.push("छुट्टी: " + (v("jf-off") || "—"));
+          if (cleanMobile(v("jf-wa2"))) lines.push("WhatsApp नंबर: " + cleanMobile(v("jf-wa2")));
+          if (v("jf-pay")) lines.push("पेमेंट: " + v("jf-pay"));
           if (v("jf-offer")) lines.push("ऑफर: " + v("jf-offer"));
           if (del) lines.push("डिलीवरी: " + del.value);
           if (mapsLink) lines.push("लोकेशन: " + mapsLink);
-          lines.push("📷 फोटो साथ भेज रहा हूँ");
+          lines.push("📷 दुकान की 3 फोटो इसी चैट में भेज रहा/रही हूँ");
 
           var url = WA + encodeURIComponent(lines.join("\n"));
           $("jf-again").href = url;
