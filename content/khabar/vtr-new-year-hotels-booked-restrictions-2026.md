@@ -13,7 +13,7 @@ seo_title: 'VTR नए साल अलर्ट: VTR में नए साल
 short_title: ''
 date_label: ''
 badge: जल्द
-source_name: '[https://www.jagran.com/bihar/west-champaran-vtr-new-year-valmikinagar-hotels-booked-tourists-go-nepal-40485037.html](https://www.jagran.com/bihar/west-champaran-vtr-new-year-valmikinagar-hotels-booked-tourists-go-nepal-40485037.html)'
+source_name: '[https://www.jagran.com'
 source_url: ''
 featured: false
 faq:
