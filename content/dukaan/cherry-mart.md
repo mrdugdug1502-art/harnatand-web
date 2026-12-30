@@ -2,9 +2,9 @@
 name: चेरी सुपरमार्ट (Cherry Mart)
 slug: cherry-supermart
 category: किराना
-owner: ''
-phone: ''
-whatsapp: ''
+owner: अमित कुमार
+phone: '6201806654'
+whatsapp: '6201806654'
 timing: सुबह 8:30 – रात 8:30, रोज़
 map: 27.3007135,84.0186481
 address: हरनाटांड़ बाज़ार (Google Maps पर "Cherry Supermart & Restaurant")
