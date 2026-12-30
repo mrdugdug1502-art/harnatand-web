@@ -164,16 +164,16 @@ sitemap_changefreq: daily
         <section class="x-sec" id="shops" data-nav="दुकानें" data-nav-en="Shops">
           <div class="x-wrap">
             <div class="x-h"><div><h2 data-en="Shops &amp; Offers">दुकानें व ऑफ़र</h2><p>Local shops &amp; offers</p></div></div>
-            <div class="x-cards">
+            <div class="x-cards x-cards--shops">
               {%- if collections.dukaan.length %}
-              {%- for item in collections.dukaan | limit(12) %}
+              {%- for item in collections.dukaan | limit(8) %}
               {% include "partials/dukaan-card.njk" %}
               {%- endfor %}
               {%- else %}
               {% include "partials/dukaan-empty.njk" %}
               {%- endif %}
             </div>
-            {% if collections.dukaan.length > 12 %}<p style="margin-top:14px"><a class="x-b x-b--green" href="/dukaan/">सभी दुकानें देखें →</a></p>{% endif %}
+            {% if collections.dukaan.length > 8 %}<p class="x-viewall"><a class="x-b x-b--green" href="/dukaan/" data-en="See all shops →">सभी दुकानें देखें ({{ collections.dukaan.length }}) →</a></p>{% endif %}
           </div>
         </section>
 

@@ -295,3 +295,29 @@ body { padding-bottom: 76px; }
 .x-info-last { background: #fdeee9; color: #8a2412; }
 .x-info .x-acts { flex-wrap: wrap; }
 .x-info .x-b--wa svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Compact shop cards: 2 per row on mobile, 4 on desktop */
+.x-cards--shops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.x-cards--shops .x-card--shop { padding: 0 10px 10px; gap: 4px; }
+.x-cards--shops .x-card-media { margin: 0 -10px 6px; }
+.x-cards--shops .x-card-ph i { font-size: 30px; width: 54px; height: 54px; }
+.x-cards--shops .x-card h3 { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.x-cards--shops .x-tag { font-size: 11px; padding: 2px 7px; }
+.x-cards--shops .x-meta { font-size: 12px; }
+.x-1line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-cards--shops .x-corner { font-size: 10px; padding: 2px 7px; top: 6px; right: 6px; }
+.x-cards--shops .x-acts { gap: 6px; padding-top: 6px; }
+.x-cards--shops .x-acts .x-b { min-height: 36px; padding: 0 6px; font-size: 15px; }
+.x-cards--shops .x-bt { display: none; }
+.x-more { display: block; text-align: center; margin-top: 6px; padding: 7px 8px; border-radius: var(--r-pill); background: var(--x-marigold, #F5B028); color: #1F5B2E; font: 700 12px/1.2 var(--x-font); text-decoration: none; }
+.x-viewall { margin-top: 14px; text-align: center; }
+@media (min-width: 900px) {
+  .x-cards--shops { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .x-cards--shops .x-card--shop { padding: 0 12px 12px; }
+  .x-cards--shops .x-card-media { margin: 0 -12px 8px; }
+  .x-cards--shops .x-card h3 { font-size: 15px; }
+  .x-cards--shops .x-acts .x-b { font-size: 13px; }
+  .x-cards--shops .x-bt { display: inline; }
+  .x-more { font-size: 13px; }
+}
+.x-cards--shops .x-card-desc { display: none; } /* kept in HTML so homepage search still matches it */
