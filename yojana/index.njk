@@ -1,0 +1,20 @@
+---
+layout: layouts/page.njk
+permalink: /yojana/
+title: "नए फॉर्म व सरकारी स्कीम — तारीख, योग्यता, दस्तावेज़ | Harnatand Online"
+description: "नए सरकारी फॉर्म और योजनाओं की जानकारी — कब आया, अंतिम तारीख, किसके लिए है, कौन भर सकता है और कौन से दस्तावेज़ लगेंगे। हरनाटांड़, पश्चिम चंपारण।"
+keywords: "सरकारी योजना, नया फॉर्म, बिहार योजना, अंतिम तारीख, सरकारी स्कीम हरनाटांड़, बगहा 2"
+sitemap_priority: "0.8"
+sitemap_changefreq: daily
+crumbs:
+  - name: "फॉर्म व स्कीम"
+---
+<div class="x-h"><div><h1 style="font: var(--weight-bold) clamp(24px, 5vw, 34px)/1.25 var(--x-font); margin:0">नए फॉर्म व सरकारी स्कीम</h1><p>कब आया, अंतिम तारीख, कौन भर सकता है और कौन से दस्तावेज़ लगेंगे</p></div></div>
+<div class="x-cards x-infos">
+  {%- set kind = "yojana" %}
+  {%- for item in collections.yojana %}
+  {% include "partials/info-card.njk" %}
+  {%- else %}
+  <p class="x-meta">नए फॉर्म और स्कीम की जानकारी जल्द आ रही है।</p>
+  {%- endfor %}
+</div>

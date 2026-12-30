@@ -1,0 +1,27 @@
+{%- set ic = item.data -%}
+{%- set waText = "नमस्ते, मुझे \"" + ic.title + "\" के बारे में और जानकारी चाहिए। (Harnatand Online से)" -%}
+<article class="x-card x-info" id="{{ item.page.fileSlug }}" data-search>
+  <div class="x-info-head">
+    <i>{{ ic.icon or ("📝" if kind == "yojana" else "🪪") }}</i>
+    <h3>{{ ic.title }}</h3>
+  </div>
+  {%- if kind == "yojana" and (ic.start_date or ic.last_date) %}
+  <div class="x-info-dates">
+    {% if ic.start_date %}<span class="x-tag x-tag--green">🗓️ शुरू: {{ ic.start_date | hindiDate }}</span>{% endif %}
+    {% if ic.last_date %}<span class="x-tag x-info-last">⏰ अंतिम तारीख: {{ ic.last_date | hindiDate }}</span>{% endif %}
+  </div>
+  {%- endif %}
+  {% if ic.use %}<p class="x-info-row"><b>{{ "किसके लिए है" if kind == "yojana" else "किस काम आता है" }}:</b> {{ ic.use }}</p>{% endif %}
+  {% if ic.eligibility %}<p class="x-info-row"><b>{{ "कौन भर सकता है" if kind == "yojana" else "कौन बनवा सकता है" }}:</b> {{ ic.eligibility }}</p>{% endif %}
+  {%- set docs = ic.documents | lines %}
+  {%- if docs.length %}
+  <div class="x-info-row"><b>ज़रूरी दस्तावेज़:</b>
+    <ul class="x-info-docs">{% for d in docs %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+  {%- endif %}
+  {% if ic.note %}<p class="x-info-row x-info-note">{{ ic.note }}</p>{% endif %}
+  <div class="x-acts">
+    <a class="x-b x-b--wa" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ waText | urlenc }}" target="_blank" rel="noopener">{% include "partials/wa-icon.njk" %} और जानकारी</a>
+    {% if ic.official_link %}<a class="x-b x-b--green" href="{{ ic.official_link }}" target="_blank" rel="noopener">🔗 आधिकारिक साइट</a>{% endif %}
+  </div>
+</article>

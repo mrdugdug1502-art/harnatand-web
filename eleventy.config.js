@@ -40,6 +40,11 @@ export default function (eleventyConfig) {
       .sort((a, b) => (b.data.featured === true) - (a.data.featured === true) || String(a.data.name).localeCompare(String(b.data.name), "hi"))
   );
 
+  // ऑनलाइन सेवा (ID/certificate info) and सरकारी फॉर्म/स्कीम — shown only as cards on /seva/ and /yojana/
+  const byOrder = (a, b) => (Number(a.data.order) || 999) - (Number(b.data.order) || 999) || String(a.data.title).localeCompare(String(b.data.title), "hi");
+  eleventyConfig.addCollection("seva", (api) => api.getFilteredByGlob("./content/seva/*.md").sort(byOrder));
+  eleventyConfig.addCollection("yojana", (api) => api.getFilteredByGlob("./content/yojana/*.md").sort((a, b) => b.date - a.date));
+
   // ---- filters ----
   eleventyConfig.addFilter("isoIST", (d) => {
     const x = ist(d);
@@ -108,6 +113,8 @@ export default function (eleventyConfig) {
     }
     return max || new Date();
   });
+  // "a, b\n c" or list → array of trimmed lines (documents list)
+  eleventyConfig.addFilter("lines", (v) => (Array.isArray(v) ? v : String(v ?? "").split(/\n|,/)).map((x) => String(x).trim()).filter(Boolean));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
 
   return {

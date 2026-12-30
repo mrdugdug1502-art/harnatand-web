@@ -1,0 +1,20 @@
+---
+layout: layouts/page.njk
+permalink: /seva/
+title: "ऑनलाइन सेवा व जानकारी — PAN, आधार, पासपोर्ट, प्रमाण पत्र | Harnatand Online"
+description: "PAN कार्ड, आधार, पासपोर्ट, ड्राइविंग लाइसेंस, वोटर ID, निवास, आय और जाति प्रमाण पत्र — किस काम आता है, कौन बनवा सकता है, कौन से दस्तावेज़ लगते हैं। हरनाटांड़।"
+keywords: "PAN कार्ड कैसे बनवाएँ, आधार कार्ड, पासपोर्ट, ड्राइविंग लाइसेंस, वोटर ID, निवास प्रमाण पत्र, आय प्रमाण पत्र, जाति प्रमाण पत्र, हरनाटांड़ ऑनलाइन सेवा"
+sitemap_priority: "0.8"
+sitemap_changefreq: weekly
+crumbs:
+  - name: "ऑनलाइन सेवा"
+---
+<div class="x-h"><div><h1 style="font: var(--weight-bold) clamp(24px, 5vw, 34px)/1.25 var(--x-font); margin:0">ऑनलाइन सेवा व जानकारी</h1><p>कौन सा कार्ड या प्रमाण पत्र किस काम आता है, कौन बनवा सकता है और क्या-क्या लगता है</p></div></div>
+<div class="x-cards x-infos">
+  {%- set kind = "seva" %}
+  {%- for item in collections.seva %}
+  {% include "partials/info-card.njk" %}
+  {%- else %}
+  <p class="x-meta">जानकारी जल्द आ रही है।</p>
+  {%- endfor %}
+</div>

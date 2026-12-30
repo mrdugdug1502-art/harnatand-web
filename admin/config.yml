@@ -140,6 +140,68 @@ collections:
       - { name: draft, label: "ड्राफ्ट (वेबसाइट पर नहीं दिखेगी)", widget: boolean, default: false }
       - { name: body, label: "ज़्यादा जानकारी (वैकल्पिक)", widget: markdown, required: false }
 
+  # ---------------- ऑनलाइन सेवा ----------------
+  - name: seva
+    label: "ऑनलाइन सेवा व जानकारी"
+    label_singular: "सेवा / ID"
+    description: "PAN, आधार, पासपोर्ट, प्रमाण पत्र आदि। हर एक harnatand.com/seva/ पर कार्ड बनकर दिखेगा, साथ में 'और जानकारी' (आपका WhatsApp) बटन।"
+    folder: content/seva
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}{{draft | ternary(' (ड्राफ्ट)', '')}}"
+    sortable_fields: [order, title]
+    preview_path: "seva/"
+    fields:
+      - { name: title, label: "नाम (जैसे PAN कार्ड)", widget: string }
+      - name: slug
+        label: "स्लग (English, जैसे pan-card)"
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "सिर्फ छोटे अंग्रेज़ी अक्षर, नंबर और - (डैश)"]
+      - { name: icon, label: "आइकन (एक इमोजी, जैसे 💳)", widget: string, required: false }
+      - { name: order, label: "क्रम (1 सबसे ऊपर)", widget: number, value_type: int, default: 99, required: false }
+      - { name: use, label: "किस काम आता है", widget: text, required: false }
+      - { name: eligibility, label: "कौन बनवा सकता है", widget: text, required: false }
+      - { name: documents, label: "ज़रूरी दस्तावेज़ (हर दस्तावेज़ नई लाइन में)", widget: text, required: false }
+      - { name: official_link, label: "आधिकारिक लिंक (खाली छोड़ें तो बटन नहीं दिखेगा)", widget: string, required: false }
+      - { name: note, label: "छोटी ज़रूरी बात (वैकल्पिक)", widget: text, required: false }
+      - { name: draft, label: "ड्राफ्ट (वेबसाइट पर नहीं दिखेगा)", widget: boolean, default: false }
+
+  # ---------------- फॉर्म व स्कीम ----------------
+  - name: yojana
+    label: "न्यू फॉर्म व सरकारी स्कीम"
+    label_singular: "फॉर्म / स्कीम"
+    description: "नए सरकारी फॉर्म और योजनाएँ। हर एक harnatand.com/yojana/ पर कार्ड बनकर दिखेगा (नई सबसे ऊपर), साथ में 'और जानकारी' (आपका WhatsApp) बटन।"
+    folder: content/yojana
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date | date('DD-MM-YYYY')}}{{draft | ternary(' (ड्राफ्ट)', '')}}"
+    sortable_fields: [date, title]
+    preview_path: "yojana/"
+    fields:
+      - { name: title, label: "फॉर्म / स्कीम का नाम", widget: string }
+      - name: slug
+        label: "स्लग (English, जैसे bihar-scholarship-2027)"
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "सिर्फ छोटे अंग्रेज़ी अक्षर, नंबर और - (डैश)"]
+      - { name: date, label: "वेबसाइट पर डालने की तारीख (क्रम के लिए)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD-MM-YYYY", time_format: "HH:mm" }
+      - { name: icon, label: "आइकन (एक इमोजी, जैसे 📝)", widget: string, required: false }
+      - { name: start_date, label: "फॉर्म कब आया / शुरू तारीख", widget: datetime, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, required: false }
+      - { name: last_date, label: "अंतिम तारीख", widget: datetime, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, required: false }
+      - { name: use, label: "किसके लिए है", widget: text, required: false }
+      - { name: eligibility, label: "कौन भर सकता है", widget: text, required: false }
+      - { name: documents, label: "ज़रूरी दस्तावेज़ (हर दस्तावेज़ नई लाइन में)", widget: text, required: false }
+      - { name: official_link, label: "आधिकारिक लिंक (खाली छोड़ें तो बटन नहीं दिखेगा)", widget: string, required: false }
+      - { name: note, label: "छोटी ज़रूरी बात (वैकल्पिक)", widget: text, required: false }
+      - { name: draft, label: "ड्राफ्ट (वेबसाइट पर नहीं दिखेगा)", widget: boolean, default: false }
+
   # ---------------- होमपेज सेटिंग्स ----------------
   - name: settings
     label: "होमपेज सेटिंग्स"

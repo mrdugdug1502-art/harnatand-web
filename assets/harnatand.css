@@ -88,7 +88,7 @@ body { background: var(--x-cream); font-family: var(--x-font); }
 .x-tile:nth-child(4n+4) i { background: #e9eefb; }
 .x-tile:hover { transform: translateY(-2px); transition: transform var(--dur-quick) var(--ease-out); }
 @media (max-width: 380px) { .x-tiles { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(8, 1fr); } }
+@media (min-width: 900px) { .x-tiles { grid-template-columns: repeat(5, 1fr); } }
 
 /* split image + content */
 .x-split { display: grid; gap: 20px; }
@@ -281,3 +281,17 @@ body { padding-bottom: 76px; }
 .x-slides-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 2px rgba(0,0,0,.5); transition: all .3s; }
 .x-slides-dots i.on { background: #fff; width: 18px; border-radius: 4px; }
 .x-shop-media { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; }
+
+/* ऑनलाइन सेवा / फॉर्म व स्कीम cards */
+.x-info { gap: 8px; }
+.x-info-head { display: flex; align-items: center; gap: 10px; }
+.x-info-head i { font-style: normal; font-size: 24px; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e6f3ea; }
+.x-info-head h3 { margin: 0; }
+.x-info-row { margin: 0; font: var(--type-small); color: var(--text-secondary); }
+.x-info-row b { color: var(--text-primary); }
+.x-info-docs { margin: 4px 0 0; padding-left: 20px; }
+.x-info-docs li { margin: 2px 0; }
+.x-info-dates { display: flex; flex-wrap: wrap; gap: 6px; }
+.x-info-last { background: #fdeee9; color: #8a2412; }
+.x-info .x-acts { flex-wrap: wrap; }
+.x-info .x-b--wa svg { width: 18px; height: 18px; fill: currentColor; }
