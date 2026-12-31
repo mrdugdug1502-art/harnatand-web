@@ -4,17 +4,20 @@ slug: krishna-hospital
 category: क्लिनिक
 owner: डॉ. के. एम. प्रसाद (नवजात शिशु एवं बाल रोग विशेषज्ञ)
 phone: '9990500007'
+whatsapp: ''
+timing: ''
+map: 27.2971189,84.0197836
+website: /krishna-hospital/
 address: मेन रोड, गर्ल्स हाई स्कूल के नज़दीक, हरनाटांड़
-photo: /uploads/krishna-hospital.jpg
-photo2: /uploads/krishna-hospital-2.jpg
-photo3: /uploads/krishna-hospital-3.jpg
+photo: /uploads/BB6345B0-B322-4029-BC1C-9363851034E4.webp
+photo2: /uploads/D7162411-A3FA-40C8-BC56-0014F86DD264.webp
+photo3: /uploads/C48D547A-148C-44A8-84FE-BE7B311798CA.webp
 description: नवजात शिशु एवं बाल रोग विशेषज्ञ (डॉ. के. एम. प्रसाद) और जनरल व लेप्रोस्कोपिक सर्जन (डॉ. विनीता कुमारी) — एक ही जगह।
 verified: true
 featured: true
-map: "27.2971189,84.0197836"
-website: /krishna-hospital/
 draft: false
 ---
+
 **यहाँ के डॉक्टर (बोर्ड के अनुसार):**
 
 - **डॉ. के. एम. प्रसाद** — नवजात शिशु एवं बाल रोग विशेषज्ञ
