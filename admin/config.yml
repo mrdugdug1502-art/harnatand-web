@@ -130,6 +130,7 @@ collections:
       - { name: whatsapp, label: "WhatsApp नंबर (10 अंक)", widget: string, required: false }
       - { name: timing, label: "खुलने का समय", widget: string, required: false }
       - { name: map, label: "Map location (lat,lng — जैसे 27.300896,84.018608)", widget: string, required: false }
+      - { name: website, label: "पूरी वेबसाइट का लिंक (वैकल्पिक, जैसे /krishna-hospital/)", widget: string, required: false }
       - { name: address, label: "पता / लैंडमार्क", widget: string, required: false }
       - { name: photo, label: "फोटो 1: बोर्ड / दुकान या डॉक्टर का नाम", widget: image, required: false }
       - { name: photo2, label: "फोटो 2: बाहर से (दुकान/अस्पताल कैसा दिखता है)", widget: image, required: false }

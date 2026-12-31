@@ -12,6 +12,7 @@ description: नवजात शिशु एवं बाल रोग वि�
 verified: true
 featured: true
 map: "27.2971189,84.0197836"
+website: /krishna-hospital/
 draft: false
 ---
 **यहाँ के डॉक्टर (बोर्ड के अनुसार):**

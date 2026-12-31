@@ -42,6 +42,7 @@ sitemap_changefreq: monthly
   <div class="x-cta-row" style="margin-top:4px">
     {% if phone %}<a class="x-b x-b--green" href="tel:{{ phone | telIN }}" data-hit="call">📞 Call {{ phone }}</a>{% endif %}
     {% if map %}<a class="x-b x-b--green" href="https://www.google.com/maps/search/?api=1&query={{ map | urlencode }}" target="_blank" rel="noopener" data-hit="map">🗺️ Map पर देखें</a><a class="x-b x-b--green" href="https://www.google.com/maps/dir/?api=1&destination={{ map | urlencode }}" target="_blank" rel="noopener" data-hit="route">🧭 रास्ता</a>{% endif %}
+    {% if website %}<a class="x-b x-b--gold" href="{{ website }}" data-hit="website">🌐 पूरी वेबसाइट देखें</a>{% endif %}
     {% if whatsapp %}<a class="x-b x-b--wa" href="https://wa.me/{{ whatsapp | waIN }}?text={{ ('Namaste, Harnatand.com par aapki dukaan dekhi — ' + name) | urlenc }}" target="_blank" rel="noopener" data-hit="wa">💬 WhatsApp</a>{% endif %}
   </div>
   {% if statusCard %}<div class="x-status" style="margin-top:14px;padding:14px;border:2px dashed var(--x-forest);border-radius:14px;background:#fdf6e7">
