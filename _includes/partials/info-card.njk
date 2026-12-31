@@ -1,6 +1,9 @@
 {%- set ic = item.data -%}
 {%- set waText = "नमस्ते, मुझे \"" + ic.title + "\" के बारे में और जानकारी चाहिए। (Harnatand Online से)" -%}
 <article class="x-card x-info" id="{{ item.page.fileSlug }}" data-search>
+  {%- if ic.image %}
+  <figure class="x-info-img"><img src="{{ ic.image }}" alt="{{ ic.image_alt or ic.title }}" loading="lazy" width="1200" height="670">{% if ic.image_caption %}<figcaption>{{ ic.image_caption }}</figcaption>{% endif %}</figure>
+  {%- endif %}
   <div class="x-info-head">
     <i>{{ ic.icon or ("📝" if kind == "yojana" else "🪪") }}</i>
     <h3>{{ ic.title }}</h3>

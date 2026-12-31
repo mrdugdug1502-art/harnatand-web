@@ -193,6 +193,9 @@ collections:
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "सिर्फ छोटे अंग्रेज़ी अक्षर, नंबर और - (डैश)"]
       - { name: date, label: "वेबसाइट पर डालने की तारीख (क्रम के लिए)", widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "DD-MM-YYYY", time_format: "HH:mm" }
       - { name: icon, label: "आइकन (एक इमोजी, जैसे 📝)", widget: string, required: false }
+      - { name: image, label: "फोटो (वैकल्पिक)", widget: image, required: false }
+      - { name: image_alt, label: "फोटो का विवरण (alt)", widget: string, required: false }
+      - { name: image_caption, label: "फोटो कैप्शन (जैसे: AI से बनी सांकेतिक तस्वीर)", widget: string, required: false }
       - { name: start_date, label: "फॉर्म कब आया / शुरू तारीख", widget: datetime, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, required: false }
       - { name: last_date, label: "अंतिम तारीख", widget: datetime, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, required: false }
       - { name: use, label: "किसके लिए है", widget: text, required: false }
