@@ -7,9 +7,10 @@ phone: '6201806654'
 whatsapp: '6201806654'
 timing: सुबह 8:30 – रात 8:30, रोज़
 map: 27.3007135,84.0186481
+website: ''
 address: हरनाटांड़ बाज़ार (Google Maps पर "Cherry Supermart & Restaurant")
-photo: /uploads/cherry mart1
-photo2: /uploads/IMG_4205.webp
+photo: /uploads/930DC38E-3817-4441-9064-8498FE367DD1.webp
+photo2: /uploads/5F68C84D-C089-410F-9ABC-9D41F4282222.webp
 photo3: /uploads/IMG_4204.webp
 description: किराना, रोज़मर्रा का घरेलू सामान — सब एक ही जगह। सुपरमार्ट के साथ रेस्टोरेंट भी।
 verified: false
