@@ -7,10 +7,11 @@ phone: '8220149757'
 whatsapp: '8220149757'
 timing: ''
 map: 27.300896,84.018608
+website: ''
 address: SBI के पास, मेन रोड, हरनाटांड़ बाज़ार
-photo: /uploads/kd-cyber-hub.jpg
+photo: /uploads/527E2DBA-2785-4992-AC06-38B42B127B4A.webp
 photo2: /uploads/kd-cyber-hub-2.jpg
-photo3: /uploads/kd-cyber-hub-3.jpg
+photo3: /uploads/5BF6D083-FA73-4266-AA3B-F24F161DDEA7.webp
 description: CSC व बैंक मित्र सेवा, ऑनलाइन फॉर्म, सरकारी नौकरी आवेदन, जाति-आय-निवास, PAN, DL, राशन कार्ड, ज़ेरॉक्स, प्रिंटिंग, फोटो, लेमिनेशन। होम डिलीवरी नहीं।
 verified: true
 featured: true
