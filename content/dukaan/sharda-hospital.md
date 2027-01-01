@@ -7,9 +7,10 @@ phone: '8102820342'
 whatsapp: ''
 timing: समय के लिए कॉल करें
 map: 27.3021754,84.0180492
+website: ''
 address: हरनाटांड़ (ए यूनिट ऑफ शारदा फाउंडेशन) — आद्या अल्ट्रासाउंड सेंटर वाली बिल्डिंग
-photo: /uploads/Screenshot 2026-12-29 at 7.46.51 PM.webp
-photo2: /uploads/sharda-hospital.jpg
+photo: /uploads/F041ACD1-B0C7-49FE-88E9-7C6364B99DC6.webp
+photo2: /uploads/13CDC863-98AF-4FD1-A821-39BD9D8D8AE7.webp
 photo3: /uploads/IMG_4143.webp
 description: डॉ. उमेश कुमार गुप्ता — MD फिजीशियन, छाती रोग (CPMC) और डायबिटीज (FDM, CCBDM) के डॉक्टर। हरनाटांड़ में जुलाई 2019 से।
 verified: true
