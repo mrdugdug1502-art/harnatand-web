@@ -8,19 +8,19 @@
     "og_image": "/assets/img/logo-badge.jpg"
   },
   "announcement": {
-    "show": false,
-    "text": "",
-    "link": ""
+    "show": true,
+    "text": "🎉 राष्ट्रीय थारू महोत्सव 2027 (8–9 जनवरी, हरनाटांड़) — पूरी जानकारी और लाइव अपडेट यहाँ देखें →",
+    "link": "/khabar/tharu-mahotsav-2027-harnatand-karyakram/"
   },
   "hero": {
-    "title_before": "हरनाटांड़ — ",
+    "title_before": "हरनाटांड़ —",
     "title_highlight": "थारूहट की राजधानी",
     "title_after": ", अब ऑनलाइन",
     "subtitle": "डॉक्टर, दुकान, स्कूल, सरकारी सेवा और VTR घूमना — सब एक जगह",
     "tagline": "आपके क्षेत्र की हर खबर, हर जानकारी एक ही जगह",
     "image": "/uploads/hero-bazar.jpg",
     "image_alt": "हरनाटांड़ का रंगीन बाज़ार, पीछे जंगल और पहाड़ियाँ",
-    "title_before_en": "Harnatand — ",
+    "title_before_en": "Harnatand —",
     "title_highlight_en": "Capital of Tharuhat",
     "title_after_en": ", now online",
     "subtitle_en": "Doctors, shops, schools, government services and VTR trips — all in one place",
@@ -39,26 +39,26 @@
   "stats": [
     {
       "value": "25",
-      "value_en": "25",
       "label": "पंचायत (बगहा-2)",
+      "value_en": "25",
       "label_en": "Panchayats (Bagaha-2)"
     },
     {
       "value": "175",
-      "value_en": "175",
       "label": "गाँव (जनगणना 2011)",
+      "value_en": "175",
       "label_en": "Villages (Census 2011)"
     },
     {
       "value": "3,09,874",
-      "value_en": "3,09,874",
       "label": "लोग (जनगणना 2011)",
+      "value_en": "3,09,874",
       "label_en": "People (Census 2011)"
     },
     {
       "value": "6.09 लाख",
-      "value_en": "6.09 lakh",
       "label": "VTR पर्यटक (2025-26)",
+      "value_en": "6.09 lakh",
       "label_en": "VTR tourists (2025-26)"
     }
   ],
