@@ -3,10 +3,10 @@ name: सुग्गी होमियो अस्पताल
 slug: suggi-homeo-aspatal
 category: क्लिनिक
 owner: डॉ. बी. सी. मेहता (डी.एच.एम.एस., "ऑनर्स")
-phone: ''
-whatsapp: ''
+phone: '9631681469'
+whatsapp: '9631681469'
 timing: समय के लिए अस्पताल पर पता करें
-map: ''
+map: 27.300413495140212, 84.01871951946802
 website: ''
 address: हरनाटांड़
 photo: /uploads/B5BA0145-164C-40FC-A4EB-6F59E30AEF4E.webp
