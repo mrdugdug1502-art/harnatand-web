@@ -6,7 +6,7 @@ owner: Sunny Kumar
 phone: '9162308708'
 whatsapp: '9162308708'
 timing: 07:00 AM to 09:00 PM
-map: https://maps.google.com/?q=27.296944,84.019725
+map: 27.296944,84.019725
 website: ''
 address: चौरसिया कॉम्प्लेक्स, मेन रोड हरनाटाँड (निकट कृष्णा हॉस्पिटल / टीवीएस एजेंसी), बगहा-सिधाव मार्ग, जिला- पश्चिम चम्पारण, बिहार - 845105
 photo: /uploads/747C385F-DA0F-4D5A-9C96-1B72F4CA6F29.webp
