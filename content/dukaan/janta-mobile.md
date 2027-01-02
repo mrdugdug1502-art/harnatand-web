@@ -6,7 +6,7 @@ owner: Rajesh Kumar
 phone: '8682808950'
 whatsapp: '8682808950'
 timing: सुबह 08:00 से रात्रि 09:00 बजे तक
-map: https://maps.google.com/?q=27.304889,84.017428
+map: 27.304889,84.017428
 website: ''
 address: Harnatand Near Hanumaan Mandir
 photo: /uploads/7B915F15-2319-448F-A0F4-1D1E4B9FEB02.webp
