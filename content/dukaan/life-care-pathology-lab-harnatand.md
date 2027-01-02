@@ -12,7 +12,7 @@ address: चौरसिया कॉम्प्लेक्स, मेन र�
 photo: /uploads/747C385F-DA0F-4D5A-9C96-1B72F4CA6F29.webp
 photo2: /uploads/IMG_4330.webp
 photo3: /uploads/IMG_4331.webp
-description: सभी प्रकार की खून और यूरिन जाँच.
+description: सभी प्रकार की खून और यूरिन जाँच.की सुविधा उपलब्ध है।
 verified: true
 featured: false
 draft: false
